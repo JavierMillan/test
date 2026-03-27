@@ -4,52 +4,121 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>La Red de Luz | Bootcamp de 4 días</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #08080d;
-      --bg-soft: #10101a;
-      --card: rgba(255,255,255,0.06);
-      --card-strong: rgba(255,255,255,0.08);
-      --border: rgba(255,255,255,0.12);
-      --text: #f5f7ff;
-      --muted: #b9c0d8;
+      --bg: #06060b;
+      --bg-soft: #0c0c16;
+      --card: rgba(255,255,255,0.04);
+      --card-strong: rgba(255,255,255,0.07);
+      --border: rgba(255,255,255,0.09);
+      --text: #f0f2ff;
+      --muted: #9da3c2;
       --accent: #8b5cf6;
       --accent-2: #d946ef;
+      --accent-3: #06b6d4;
       --success: #c4b5fd;
-      --glow: rgba(139, 92, 246, 0.38);
-      --shadow: 0 22px 60px rgba(0,0,0,0.35);
+      --glow: rgba(139, 92, 246, 0.35);
+      --shadow: 0 24px 64px rgba(0,0,0,0.4);
       --radius: 24px;
-      --max: 1180px;
+      --max: 1200px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Outfit', sans-serif;
       color: var(--text);
-      line-height: 1.6;
-      background:
-        radial-gradient(circle at top left, rgba(139,92,246,0.18), transparent 28%),
-        radial-gradient(circle at top right, rgba(217,70,239,0.14), transparent 30%),
-        linear-gradient(180deg, #07070b 0%, #0b0b13 50%, #08080d 100%);
+      line-height: 1.65;
+      background: var(--bg);
+      overflow-x: hidden;
+      cursor: default;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Custom cursor ── */
+    .cursor-dot {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 40px; height: 40px;
+      border: 1.5px solid rgba(139,92,246,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring.hover {
+      width: 60px; height: 60px;
+      border-color: var(--accent-2);
     }
 
-    img {
-      display: block;
-      max-width: 100%;
+    /* ── Scroll progress ── */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      z-index: 100;
+      transform-origin: left;
+      transform: scaleX(0);
+      width: 100%;
+    }
+
+    /* ── Background orbs ── */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.2;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+    .orb-1 { width: 600px; height: 600px; background: var(--accent); top: -10%; left: -5%; animation-delay: 0s; }
+    .orb-2 { width: 500px; height: 500px; background: var(--accent-2); top: 30%; right: -10%; animation-delay: -7s; }
+    .orb-3 { width: 450px; height: 450px; background: var(--accent-3); bottom: 10%; left: 20%; animation-delay: -14s; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.05); }
+      66% { transform: translate(-30px, 20px) scale(0.95); }
+    }
+
+    /* ── Grain overlay ── */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 2;
     }
 
     .container {
@@ -57,31 +126,34 @@
       margin: 0 auto;
     }
 
+    /* ── Nav ── */
     .nav {
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 0; left: 0; right: 0;
       z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(8, 8, 13, 0.76);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px) saturate(1.3);
+      background: rgba(6, 6, 11, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
     }
+    .nav.visible { transform: translateY(0); }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 1rem 0;
+      padding: 0.9rem 0;
     }
 
     .brand {
       font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: 1.08rem;
+      letter-spacing: 0.03em;
+      font-size: 1.1rem;
     }
-
     .brand span {
-      background: linear-gradient(90deg, #ffffff, #c4b5fd, #f0abfc);
+      background: linear-gradient(90deg, #fff, #c4b5fd, #f0abfc);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -89,57 +161,129 @@
 
     .nav-links {
       display: flex;
-      gap: 1.2rem;
+      gap: 1.5rem;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 500;
     }
-
-    .nav-links a:hover {
-      color: var(--text);
+    .nav-links a {
+      position: relative;
+      transition: color 0.3s;
     }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+      transition: width 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
 
+    /* ── Buttons ── */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.95rem 1.3rem;
+      padding: 0.95rem 1.4rem;
       border-radius: 999px;
       font-weight: 700;
-      transition: 0.25s ease;
+      font-size: 0.95rem;
       border: 1px solid transparent;
       cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.3s ease;
     }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: white;
-      box-shadow: 0 16px 35px var(--glow);
+      box-shadow: 0 12px 32px var(--glow);
     }
-
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover::before { opacity: 1; }
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(139,92,246,0.42);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(139,92,246,0.5);
     }
 
     .btn-secondary {
       background: rgba(255,255,255,0.04);
       border-color: rgba(255,255,255,0.1);
       color: var(--text);
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
     }
-
     .btn-secondary:hover {
-      background: rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(255,255,255,0.18);
+      transform: translateY(-2px);
     }
 
+    /* ── Reveal animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1),
+                  transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-60px);
+      transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1),
+                  transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity 0.8s cubic-bezier(0.33, 1, 0.68, 1),
+                  transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+                  transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .reveal-scale.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ── Hero ── */
     .hero {
-      padding: 5rem 0 3rem;
+      padding: 7rem 0 4rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 1.4rem;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
       align-items: center;
     }
 
@@ -147,24 +291,44 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(139,92,246,0.12);
-      border: 1px solid rgba(139,92,246,0.22);
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.2);
       color: #ddd6fe;
       border-radius: 999px;
-      padding: 0.45rem 0.8rem;
+      padding: 0.5rem 0.9rem;
       font-size: 0.85rem;
-      margin-bottom: 1rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeSlideDown 0.6s 0.2s cubic-bezier(0.33,1,0.68,1) forwards;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero h1 {
-      font-size: clamp(2.7rem, 6vw, 5.4rem);
-      line-height: 1.02;
-      letter-spacing: -0.05em;
-      margin-bottom: 1rem;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+      margin-bottom: 1.2rem;
     }
 
-    .hero h1 .gradient {
-      background: linear-gradient(90deg, #ffffff 0%, #c4b5fd 45%, #f0abfc 100%);
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px) rotateX(40deg);
+      animation: wordReveal 0.7s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+    }
+
+    @keyframes wordReveal {
+      to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, #fff 0%, #c4b5fd 40%, #f0abfc 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -172,25 +336,41 @@
 
     .hero p {
       color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 60ch;
-      margin-bottom: 1.4rem;
+      font-size: 1.1rem;
+      max-width: 58ch;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 1s cubic-bezier(0.33,1,0.68,1) forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .micro-proof {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin: 1.3rem 0 1.7rem;
+      gap: 0.65rem;
+      margin: 1.2rem 0 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 1.2s cubic-bezier(0.33,1,0.68,1) forwards;
     }
 
     .chip {
-      padding: 0.7rem 0.95rem;
+      padding: 0.65rem 0.95rem;
       border-radius: 999px;
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.08);
-      color: #e6e9f7;
-      font-size: 0.92rem;
+      color: #dde0f2;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .chip:hover {
+      background: rgba(139,92,246,0.1);
+      border-color: rgba(139,92,246,0.25);
+      transform: translateY(-2px);
     }
 
     .hero-actions {
@@ -198,111 +378,133 @@
       flex-wrap: wrap;
       gap: 0.9rem;
       margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 1.4s cubic-bezier(0.33,1,0.68,1) forwards;
     }
 
     .price-note {
-      color: var(--success);
-      font-size: 0.95rem;
-      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-family: 'Space Mono', monospace;
+      margin-top: 0.8rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 1.6s cubic-bezier(0.33,1,0.68,1) forwards;
     }
 
+    /* ── Offer card ── */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
+      transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1),
+                  box-shadow 0.4s ease;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      perspective: 800px;
     }
 
     .offer-card {
       position: relative;
       overflow: hidden;
-      padding: 1.4rem;
-      min-height: 460px;
+      padding: 1.5rem;
+      min-height: 480px;
       background:
-        radial-gradient(circle at 80% 20%, rgba(217,70,239,0.12), transparent 28%),
-        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+        radial-gradient(circle at 80% 20%, rgba(217,70,239,0.1), transparent 30%),
+        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s cubic-bezier(0.33,1,0.68,1) forwards;
     }
 
-    .offer-card::before {
-      content: "";
+    /* Constellation canvas inside offer card */
+    .constellation-canvas {
       position: absolute;
       inset: 0;
-      background-image:
-        radial-gradient(circle at 24% 26%, rgba(255,255,255,0.95) 0 2px, transparent 3px),
-        radial-gradient(circle at 68% 18%, rgba(255,255,255,0.85) 0 2px, transparent 3px),
-        radial-gradient(circle at 78% 52%, rgba(255,255,255,0.85) 0 2px, transparent 3px),
-        radial-gradient(circle at 38% 60%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
-        radial-gradient(circle at 60% 80%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
-        linear-gradient(130deg, transparent 0 40%, rgba(196,181,253,0.15) 40% 41%, transparent 41% 100%),
-        linear-gradient(30deg, transparent 0 62%, rgba(240,171,252,0.13) 62% 63%, transparent 63% 100%),
-        linear-gradient(155deg, transparent 0 50%, rgba(196,181,253,0.14) 50% 51%, transparent 51% 100%);
-      opacity: 0.85;
-      pointer-events: none;
+      z-index: 1;
     }
 
     .offer-panel {
       position: relative;
       z-index: 2;
-      margin-top: 220px;
+      margin-top: 200px;
       margin-left: auto;
-      width: min(100%, 360px);
-      padding: 1.2rem;
-      border-radius: 20px;
-      background: rgba(8,8,13,0.75);
+      width: min(100%, 370px);
+      padding: 1.4rem;
+      border-radius: 22px;
+      background: rgba(6,6,11,0.8);
       border: 1px solid rgba(255,255,255,0.1);
-      backdrop-filter: blur(18px);
+      backdrop-filter: blur(24px);
     }
 
     .offer-panel small {
       display: block;
-      color: #ddd6fe;
-      margin-bottom: 0.4rem;
+      color: #c4b5fd;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
     }
 
     .offer-panel h3 {
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.6rem;
       font-size: 1.2rem;
+      font-weight: 700;
     }
 
     .offer-panel p {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0.8rem;
+      font-size: 0.93rem;
+      margin-bottom: 0.9rem;
     }
 
     .offer-bullets {
       display: grid;
       gap: 0.6rem;
       color: #ecedff;
-      font-size: 0.93rem;
+      font-size: 0.9rem;
     }
 
     .offer-bullets div {
       display: flex;
-      gap: 0.55rem;
-      align-items: flex-start;
+      gap: 0.6rem;
+      align-items: center;
     }
 
-    section {
-      padding: 2.5rem 0;
+    .bullet-check {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
     }
+
+    /* ── Sections ── */
+    section { padding: 4rem 0; }
 
     .section-title {
       max-width: 760px;
-      margin-bottom: 1.4rem;
+      margin-bottom: 2rem;
     }
 
     .section-title h2 {
-      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-size: clamp(2rem, 4vw, 3rem);
       line-height: 1.1;
-      letter-spacing: -0.04em;
-      margin-bottom: 0.55rem;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
     }
 
     .section-title p {
       color: var(--muted);
+      font-size: 1.05rem;
     }
 
+    /* ── Stats ── */
     .stats {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -310,60 +512,82 @@
     }
 
     .stat {
-      padding: 1.25rem;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 22px;
+      text-align: center;
+      transition: transform 0.4s cubic-bezier(0.33,1,0.68,1), background 0.3s;
+    }
+    .stat:hover {
+      background: rgba(139,92,246,0.08);
+      transform: translateY(-4px);
     }
 
     .stat strong {
       display: block;
-      font-size: 1.15rem;
-      margin-bottom: 0.2rem;
+      font-size: 1.3rem;
+      margin-bottom: 0.25rem;
+      font-weight: 800;
     }
 
     .stat span {
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 0.9rem;
     }
 
+    /* ── Grid ── */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
     }
 
-    .feature-card,
     .day-card,
+    .feature-card,
     .faq-item,
     .form-card,
     .value-card,
     .stack-card {
-      padding: 1.35rem;
+      padding: 1.5rem;
+    }
+
+    .day-card {
+      transition: transform 0.5s cubic-bezier(0.33,1,0.68,1),
+                  box-shadow 0.4s ease,
+                  border-color 0.3s;
+    }
+    .day-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 80px rgba(139,92,246,0.15);
+      border-color: rgba(139,92,246,0.2);
     }
 
     .icon {
-      width: 50px;
-      height: 50px;
+      width: 54px;
+      height: 54px;
       display: grid;
       place-items: center;
-      border-radius: 16px;
+      border-radius: 18px;
       margin-bottom: 1rem;
-      background: linear-gradient(135deg, rgba(139,92,246,0.24), rgba(217,70,239,0.18));
+      background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(217,70,239,0.14));
       border: 1px solid rgba(255,255,255,0.08);
-      font-size: 1.2rem;
+      font-size: 1.3rem;
+      transition: transform 0.4s cubic-bezier(0.33,1,0.68,1);
+    }
+    .day-card:hover .icon {
+      transform: scale(1.1) rotate(-5deg);
     }
 
-    .feature-card h3,
     .day-card h3,
     .value-card h3,
     .stack-card h3,
     .form-card h3 {
       margin-bottom: 0.5rem;
       font-size: 1.1rem;
+      font-weight: 700;
     }
 
-    .feature-card p,
     .day-card p,
     .value-card p,
     .stack-card p,
@@ -374,12 +598,14 @@
     .helper,
     .tiny {
       color: var(--muted);
+      font-size: 0.95rem;
     }
 
+    /* ── Split ── */
     .split {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      gap: 1.2rem;
       align-items: start;
     }
 
@@ -393,77 +619,111 @@
       display: flex;
       gap: 0.75rem;
       align-items: flex-start;
-      padding: 0.9rem;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 18px;
+      padding: 1rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .list-item:hover {
+      background: rgba(139,92,246,0.06);
+      border-color: rgba(139,92,246,0.15);
+      transform: translateX(6px);
     }
 
     .dot {
-      flex: 0 0 12px;
-      width: 12px;
-      height: 12px;
+      flex: 0 0 14px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      margin-top: 0.3rem;
+      margin-top: 0.2rem;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 18px rgba(139,92,246,0.7);
+      box-shadow: 0 0 20px rgba(139,92,246,0.7);
+      animation: dotPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(139,92,246,0.5); }
+      50% { box-shadow: 0 0 25px rgba(139,92,246,0.9); }
     }
 
     .list-item b {
       display: block;
       margin-bottom: 0.15rem;
+      font-weight: 700;
     }
 
     .list-item span {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.93rem;
     }
 
+    /* ── Stack ── */
     .stack {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
     }
 
+    /* ── Price box ── */
     .price-box {
-      padding: 1.5rem;
+      padding: 2rem;
       border-radius: 28px;
-      background: linear-gradient(135deg, rgba(139,92,246,0.16), rgba(217,70,239,0.1));
-      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, rgba(139,92,246,0.14), rgba(217,70,239,0.08));
+      border: 1px solid rgba(255,255,255,0.1);
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
+    .price-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(139,92,246,0.08), transparent, rgba(217,70,239,0.06), transparent);
+      animation: rotateBg 12s linear infinite;
+    }
+    @keyframes rotateBg {
+      to { transform: rotate(360deg); }
+    }
+    .price-box > * { position: relative; z-index: 1; }
 
     .old-price {
       text-decoration: line-through;
-      color: #b8bfd6;
+      color: #8890aa;
       font-size: 1rem;
+      font-family: 'Space Mono', monospace;
     }
 
     .new-price {
-      font-size: clamp(2rem, 5vw, 3.3rem);
-      font-weight: 800;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 900;
       line-height: 1;
-      margin: 0.4rem 0 0.7rem;
+      margin: 0.5rem 0 0.8rem;
+      background: linear-gradient(90deg, #fff, #c4b5fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .guarantee {
-      margin-top: 1rem;
-      padding: 0.95rem;
+      margin-top: 1.2rem;
+      padding: 1rem;
       border-radius: 18px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      font-size: 0.94rem;
-      color: #ecefff;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.92rem;
+      color: #dde0ff;
     }
 
+    /* ── Form ── */
     .form-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
     }
 
     form {
       display: grid;
-      gap: 0.95rem;
-      margin-top: 1rem;
+      gap: 1rem;
+      margin-top: 1.2rem;
     }
 
     .field {
@@ -472,435 +732,813 @@
     }
 
     label {
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: #ecefff;
+      color: #dde0ff;
     }
 
-    input,
-    select,
-    textarea {
+    input, select, textarea {
       width: 100%;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
       color: white;
       border-radius: 16px;
       padding: 0.95rem 1rem;
       font: inherit;
+      font-size: 0.95rem;
       outline: none;
-      transition: 0.2s ease;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: rgba(196,181,253,0.7);
-      box-shadow: 0 0 0 4px rgba(139,92,246,0.14);
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(139,92,246,0.6);
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.12);
+      background: rgba(255,255,255,0.06);
     }
 
     textarea {
-      min-height: 120px;
+      min-height: 110px;
       resize: vertical;
     }
 
-    .helper,
-    .tiny {
-      font-size: 0.88rem;
+    select option {
+      background: #12121e;
+      color: white;
     }
 
-    .faq {
-      display: grid;
+    .helper, .tiny {
+      font-size: 0.85rem;
+    }
+
+    /* ── FAQ accordion ── */
+    .faq { display: grid; gap: 0.8rem; }
+
+    .faq-item {
+      cursor: pointer;
+      overflow: hidden;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .faq-item:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(139,92,246,0.18);
+    }
+
+    .faq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 1rem;
     }
 
-    .faq-item h3 {
-      margin-bottom: 0.45rem;
-      font-size: 1.02rem;
+    .faq-header h3 {
+      margin-bottom: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
     }
 
-    .cta {
-      padding-bottom: 5rem;
+    .faq-toggle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.4s cubic-bezier(0.33,1,0.68,1), background 0.3s;
     }
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+      background: rgba(139,92,246,0.2);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.33, 1, 0.68, 1),
+                  padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-answer p {
+      padding-top: 0.8rem;
+    }
+
+    /* ── CTA ── */
+    .cta { padding-bottom: 5rem; }
 
     .cta-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 1.5rem;
       flex-wrap: wrap;
-      padding: 2rem;
+      padding: 2.5rem;
       border-radius: 32px;
-      background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(217,70,239,0.12));
-      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(217,70,239,0.08));
+      border: 1px solid rgba(255,255,255,0.1);
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
     }
+
+    .cta-box::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: rgba(139,92,246,0.15);
+      filter: blur(80px);
+      top: -100px; right: -50px;
+      pointer-events: none;
+    }
+
+    .cta-box > * { position: relative; z-index: 1; }
 
     .cta-box h2 {
       font-size: clamp(1.7rem, 3vw, 2.5rem);
       line-height: 1.08;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
+      font-weight: 800;
     }
 
+    .muted { color: var(--muted); }
+
+    /* ── Footer ── */
     .footer {
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 1.5rem 0 2.2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 1.8rem 0 2.5rem;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
+    /* ── Magnetic button effect class ── */
+    .magnetic { transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1); }
+
+    /* ── Line decoration ── */
+    .line-deco {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 3px;
+      margin-bottom: 1rem;
+    }
+
+    /* ── Responsive ── */
     @media (max-width: 1020px) {
-      .hero-grid,
-      .split,
-      .grid-3,
-      .stats,
-      .stack {
+      .hero-grid, .split, .grid-3, .stats, .stack {
         grid-template-columns: 1fr;
       }
-
-      .offer-card {
-        min-height: 360px;
-      }
-
-      .offer-panel {
-        margin-top: 155px;
-        width: 100%;
-      }
+      .offer-card { min-height: 380px; }
+      .offer-panel { margin-top: 160px; width: 100%; }
+      .cursor-dot, .cursor-ring { display: none; }
     }
 
     @media (max-width: 760px) {
-      .nav-inner {
-        flex-wrap: wrap;
-      }
-
+      .nav-inner { flex-wrap: wrap; }
       .nav-links {
         width: 100%;
         justify-content: center;
         order: 3;
         padding-top: 0.4rem;
+        gap: 1rem;
       }
-
-      .hero {
-        padding-top: 4rem;
-      }
-
-      .hero-actions,
-      .cta-box {
+      .hero { padding-top: 5rem; min-height: auto; }
+      .hero-actions, .cta-box {
         flex-direction: column;
         align-items: stretch;
       }
-
-      .btn {
-        width: 100%;
-      }
+      .btn { width: 100%; }
+      .grid-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#inicio" class="brand"><span>La Red de Luz</span></a>
-      <nav class="nav-links">
-        <a href="#oferta">Oferta</a>
-        <a href="#contenido">Contenido</a>
-        <a href="#formulario">Precalificación</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a href="#formulario" class="btn btn-secondary">Aplicar ahora</a>
-    </div>
-  </header>
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">✨ Bootcamp intensivo de 4 días</div>
-          <h1>
-            Publica tu página de internet en <span class="gradient">4 días</span> aunque hoy tengas tus ideas sueltas.
-          </h1>
-          <p>
-            Un bootcamp de La Red de Luz diseñado para personas que ya no quieren seguir postergando su presencia digital.
-            En 4 días vas de claridad a publicación con acompañamiento, estructura y una ruta simple para que salgas con una página real en línea.
-          </p>
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-          <div class="micro-proof">
-            <div class="chip">Sin enredos técnicos innecesarios</div>
-            <div class="chip">Con enfoque en claridad + acción</div>
-            <div class="chip">Ideal para marca personal o negocio</div>
-          </div>
+  <!-- Background orbs -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-          <div class="hero-actions">
-            <a href="#formulario" class="btn btn-primary">Quiero mi página publicada</a>
-            <a href="#oferta" class="btn btn-secondary">Ver lo que incluye</a>
-          </div>
+  <!-- Grain overlay -->
+  <div class="grain"></div>
 
-          <div class="price-note">Ejemplo de oferta estilo Alex Hormozi adaptada a La Red de Luz: promesa clara, fricción baja y resultado tangible.</div>
-        </div>
-
-        <div class="card offer-card">
-          <div class="offer-panel">
-            <small>Resultado prometido</small>
-            <h3>Termina con una página online, clara y presentable</h3>
-            <p>
-              No solo teoría. Sales con una landing publicada, una estructura usable y el impulso para seguir construyendo.
-            </p>
-            <div class="offer-bullets">
-              <div><span>✔</span><span>Definición de mensaje principal</span></div>
-              <div><span>✔</span><span>Diseño base responsivo</span></div>
-              <div><span>✔</span><span>Texto de venta inicial</span></div>
-              <div><span>✔</span><span>Publicación en internet</span></div>
-            </div>
-          </div>
-        </div>
+  <div class="page-content">
+    <header class="nav" id="nav">
+      <div class="container nav-inner">
+        <a href="#inicio" class="brand"><span>La Red de Luz</span></a>
+        <nav class="nav-links">
+          <a href="#oferta">Oferta</a>
+          <a href="#contenido">Contenido</a>
+          <a href="#formulario">Precalificación</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a href="#formulario" class="btn btn-secondary magnetic">Aplicar ahora</a>
       </div>
-    </section>
+    </header>
 
-    <section id="oferta">
-      <div class="container">
-        <div class="section-title">
-          <h2>La oferta: menos complejidad, más salida real</h2>
-          <p>
-            La mayoría no necesita otro curso eterno. Necesita una ruta corta, acompañada y enfocada en publicar algo útil lo antes posible.
-          </p>
-        </div>
-
-        <div class="stats">
-          <div class="stat card">
-            <strong>4 días</strong>
-            <span>Para pasar de idea a página publicada</span>
-          </div>
-          <div class="stat card">
-            <strong>1 landing</strong>
-            <span>Lista para mostrar, vender o validar</span>
-          </div>
-          <div class="stat card">
-            <strong>Plantilla base</strong>
-            <span>Para no comenzar desde cero</span>
-          </div>
-          <div class="stat card">
-            <strong>Acompañamiento</strong>
-            <span>Para destrabar decisiones clave</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contenido">
-      <div class="container">
-        <div class="section-title">
-          <h2>Qué vas a construir dentro del bootcamp</h2>
-          <p>
-            Cada día reduce incertidumbre y acelera implementación. La idea no es que aprendas todo sobre internet. La idea es que publiques.
-          </p>
-        </div>
-
-        <div class="grid-3">
-          <article class="card day-card">
-            <div class="icon">🌱</div>
-            <h3>Día 1 — Claridad</h3>
-            <p>Definir tu mensaje, tu oferta base, a quién le hablas y qué debe comunicar la página.</p>
-          </article>
-          <article class="card day-card">
-            <div class="icon">🧱</div>
-            <h3>Día 2 — Estructura</h3>
-            <p>Armar la arquitectura de la landing: hero, beneficios, prueba, oferta, CTA y formulario.</p>
-          </article>
-          <article class="card day-card">
-            <div class="icon">🎨</div>
-            <h3>Día 3 — Diseño</h3>
-            <p>Personalizar colores, tipografía, secciones y estilo visual para que se sienta tuyo.</p>
-          </article>
-          <article class="card day-card">
-            <div class="icon">🚀</div>
-            <h3>Día 4 — Publicación</h3>
-            <p>Subir la página, conectarla a tu dominio o hosting base y dejarla lista para compartir.</p>
-          </article>
-          <article class="card day-card">
-            <div class="icon">🧠</div>
-            <h3>Bonus — Copy guiado</h3>
-            <p>Ejemplos de texto para que no te quedes bloqueado escribiendo cada sección desde cero.</p>
-          </article>
-          <article class="card day-card">
-            <div class="icon">💬</div>
-            <h3>Bonus — Precalificación</h3>
-            <p>Un formulario simple que lleva prospectos directo a WhatsApp para iniciar conversación rápido.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container split">
-        <div class="card value-card">
-          <div class="section-title">
-            <h2>Por qué esta oferta tiene sentido</h2>
-          </div>
-          <div class="list">
-            <div class="list-item">
-              <div class="dot"></div>
-              <div>
-                <b>Resultado específico</b>
-                <span>No “aprender páginas web”, sino publicar una página funcional en 4 días.</span>
-              </div>
-            </div>
-            <div class="list-item">
-              <div class="dot"></div>
-              <div>
-                <b>Menor fricción</b>
-                <span>Usas una plantilla base y un camino guiado en lugar de inventarlo todo.</span>
-              </div>
-            </div>
-            <div class="list-item">
-              <div class="dot"></div>
-              <div>
-                <b>Identidad con alma</b>
-                <span>No se trata solo de algo bonito, sino de algo que represente tu visión.</span>
-              </div>
-            </div>
-            <div class="list-item">
-              <div class="dot"></div>
-              <div>
-                <b>Aplicación inmediata</b>
-                <span>Terminas con un activo digital real que ya puedes usar para vender o presentarte.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card stack-card">
-          <div class="section-title">
-            <h2>Value stack de ejemplo</h2>
-          </div>
-          <div class="stack">
-            <div class="card stack-card">
-              <h3>Bootcamp en vivo</h3>
-              <p>4 sesiones intensivas para construir y publicar.</p>
-            </div>
-            <div class="card stack-card">
-              <h3>Template editable</h3>
-              <p>Base moderna que ahorra horas de diseño y estructura.</p>
-            </div>
-            <div class="card stack-card">
-              <h3>Guía de copy</h3>
-              <p>Textos ejemplo para mensaje, beneficios y llamado a la acción.</p>
-            </div>
-            <div class="card stack-card">
-              <h3>Checklist de publicación</h3>
-              <p>Para no olvidar dominio, hosting, enlaces y pruebas finales.</p>
-            </div>
-          </div>
-          <p class="stack-note" style="margin-top:1rem;">Aquí después puedes meter bonos, urgencia, testimonios, casos de transformación o garantía.</p>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container split">
-        <div class="price-box">
-          <div class="tiny">Ejemplo de pricing visual</div>
-          <div class="old-price">Valor total percibido: $7,500 MXN</div>
-          <div class="new-price">$1,997 MXN</div>
-          <p class="muted">
-            Puedes ajustar este bloque a preventa, beta founding offer, cupos limitados o aplicación previa.
-          </p>
-          <div class="guarantee">
-            Garantía ejemplo: si completas las 4 sesiones y no logras publicar tu landing, te damos una sesión extra de implementación.
-          </div>
-        </div>
-
-        <div class="card form-card" id="formulario">
-          <h3>Formulario de pre calificación</h3>
-          <p>
-            Llénalo y al enviarlo se abrirá WhatsApp con un mensaje listo para mandarte directo a tu número.
-          </p>
-
-          <form id="prequalForm">
-            <div class="field">
-              <label for="nombre">Nombre</label>
-              <input type="text" id="nombre" name="nombre" placeholder="Ej. Andrea López" required />
-            </div>
-
-            <div class="field">
-              <label for="interes">¿Qué es lo que más te llama la atención?</label>
-              <select id="interes" name="interes" required>
-                <option value="">Selecciona una opción</option>
-                <option value="Publicar mi primera página sin enredarme">Publicar mi primera página sin enredarme</option>
-                <option value="Ordenar mi mensaje y mi oferta">Ordenar mi mensaje y mi oferta</option>
-                <option value="Tener una landing para vender mis servicios">Tener una landing para vender mis servicios</option>
-                <option value="Crear presencia digital para mi marca personal">Crear presencia digital para mi marca personal</option>
-                <option value="Aprender a lanzar algo real en internet">Aprender a lanzar algo real en internet</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="perfil">¿Qué describes mejor tu situación hoy?</label>
-              <select id="perfil" name="perfil">
-                <option value="">Selecciona una opción</option>
-                <option value="Tengo una idea pero no he empezado">Tengo una idea pero no he empezado</option>
-                <option value="Ya vendo algo pero no tengo página">Ya vendo algo pero no tengo página</option>
-                <option value="Tengo página pero no me representa">Tengo página pero no me representa</option>
-                <option value="Quiero validar una nueva oferta">Quiero validar una nueva oferta</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="mensaje">Cuéntame un poco más</label>
-              <textarea id="mensaje" name="mensaje" placeholder="Ej. Soy coach, ya tengo clientes por recomendación, pero no tengo una página clara para mostrar mi trabajo."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Enviar por WhatsApp</button>
-            <p class="helper">El formulario no guarda datos en una base de datos. Solo arma el mensaje y abre WhatsApp.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container">
-        <div class="section-title">
-          <h2>Preguntas frecuentes</h2>
-          <p>Este bloque ayuda a reducir objeciones antes de que la persona llegue a WhatsApp.</p>
-        </div>
-
-        <div class="faq">
-          <div class="card faq-item">
-            <h3>¿Necesito saber programar?</h3>
-            <p>No. La idea del bootcamp es simplificar, usar base ya armada y acompañarte para publicar sin convertir esto en una carrera técnica.</p>
-          </div>
-          <div class="card faq-item">
-            <h3>¿Esto sirve para marca personal y negocios?</h3>
-            <p>Sí. La estructura está pensada para cualquiera que necesite presentarse, validar una oferta o captar prospectos con mayor claridad.</p>
-          </div>
-          <div class="card faq-item">
-            <h3>¿Qué pasa si todavía no tengo claro mi mensaje?</h3>
-            <p>Precisamente por eso existe el Día 1. No entras con todo resuelto; entras para resolverlo y salir con algo publicado.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta">
-      <div class="container">
-        <div class="cta-box">
+    <main>
+      <!-- ══════ HERO ══════ -->
+      <section class="hero" id="inicio">
+        <div class="container hero-grid">
           <div>
-            <h2>Tu página no necesita esperar otros seis meses.</h2>
-            <p class="muted">Usa esta landing como demo, modifica la oferta y conéctala a tu proceso real de venta o aplicación.</p>
-          </div>
-          <a href="#formulario" class="btn btn-primary">Aplicar al bootcamp</a>
-        </div>
-      </div>
-    </section>
-  </main>
+            <div class="eyebrow">✨ Bootcamp intensivo de 4 días</div>
+            <h1 id="heroTitle">
+              Publica tu página de internet en <span class="gradient">4 días</span> aunque hoy tengas tus ideas sueltas.
+            </h1>
+            <p>
+              Un bootcamp de La Red de Luz diseñado para personas que ya no quieren seguir postergando su presencia digital.
+              En 4 días vas de claridad a publicación con acompañamiento, estructura y una ruta simple para que salgas con una página real en línea.
+            </p>
 
-  <footer class="footer">
-    <div class="container">
-      © 2026 La Red de Luz · Ejemplo de landing responsiva con enfoque de oferta, precalificación y salida a WhatsApp.
-    </div>
-  </footer>
+            <div class="micro-proof">
+              <div class="chip">Sin enredos técnicos innecesarios</div>
+              <div class="chip">Con enfoque en claridad + acción</div>
+              <div class="chip">Ideal para marca personal o negocio</div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#formulario" class="btn btn-primary magnetic">Quiero mi página publicada</a>
+              <a href="#oferta" class="btn btn-secondary magnetic">Ver lo que incluye</a>
+            </div>
+
+            <div class="price-note">Ejemplo de oferta estilo Alex Hormozi adaptada a La Red de Luz: promesa clara, fricción baja y resultado tangible.</div>
+          </div>
+
+          <div class="card offer-card tilt-card" id="offerCard">
+            <canvas class="constellation-canvas" id="constellationCanvas"></canvas>
+            <div class="offer-panel">
+              <small>Resultado prometido</small>
+              <h3>Termina con una página online, clara y presentable</h3>
+              <p>No solo teoría. Sales con una landing publicada, una estructura usable y el impulso para seguir construyendo.</p>
+              <div class="offer-bullets">
+                <div><span class="bullet-check">✓</span><span>Definición de mensaje principal</span></div>
+                <div><span class="bullet-check">✓</span><span>Diseño base responsivo</span></div>
+                <div><span class="bullet-check">✓</span><span>Texto de venta inicial</span></div>
+                <div><span class="bullet-check">✓</span><span>Publicación en internet</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ OFERTA ══════ -->
+      <section id="oferta">
+        <div class="container">
+          <div class="section-title reveal">
+            <div class="line-deco"></div>
+            <h2>La oferta: menos complejidad, más salida real</h2>
+            <p>La mayoría no necesita otro curso eterno. Necesita una ruta corta, acompañada y enfocada en publicar algo útil lo antes posible.</p>
+          </div>
+
+          <div class="stats">
+            <div class="stat card reveal" style="transition-delay:0.05s">
+              <strong data-count="4">0</strong>
+              <span>días para pasar de idea a página publicada</span>
+            </div>
+            <div class="stat card reveal" style="transition-delay:0.15s">
+              <strong>1 landing</strong>
+              <span>Lista para mostrar, vender o validar</span>
+            </div>
+            <div class="stat card reveal" style="transition-delay:0.25s">
+              <strong>Plantilla base</strong>
+              <span>Para no comenzar desde cero</span>
+            </div>
+            <div class="stat card reveal" style="transition-delay:0.35s">
+              <strong>Acompañamiento</strong>
+              <span>Para destrabar decisiones clave</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ CONTENIDO ══════ -->
+      <section id="contenido">
+        <div class="container">
+          <div class="section-title reveal">
+            <div class="line-deco"></div>
+            <h2>Qué vas a construir dentro del bootcamp</h2>
+            <p>Cada día reduce incertidumbre y acelera implementación. La idea no es que aprendas todo sobre internet. La idea es que publiques.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card day-card reveal" style="transition-delay:0.05s">
+              <div class="icon">🌱</div>
+              <h3>Día 1 — Claridad</h3>
+              <p>Definir tu mensaje, tu oferta base, a quién le hablas y qué debe comunicar la página.</p>
+            </article>
+            <article class="card day-card reveal" style="transition-delay:0.15s">
+              <div class="icon">🧱</div>
+              <h3>Día 2 — Estructura</h3>
+              <p>Armar la arquitectura de la landing: hero, beneficios, prueba, oferta, CTA y formulario.</p>
+            </article>
+            <article class="card day-card reveal" style="transition-delay:0.2s">
+              <div class="icon">🎨</div>
+              <h3>Día 3 — Diseño</h3>
+              <p>Personalizar colores, tipografía, secciones y estilo visual para que se sienta tuyo.</p>
+            </article>
+            <article class="card day-card reveal" style="transition-delay:0.05s">
+              <div class="icon">🚀</div>
+              <h3>Día 4 — Publicación</h3>
+              <p>Subir la página, conectarla a tu dominio o hosting base y dejarla lista para compartir.</p>
+            </article>
+            <article class="card day-card reveal" style="transition-delay:0.15s">
+              <div class="icon">🧠</div>
+              <h3>Bonus — Copy guiado</h3>
+              <p>Ejemplos de texto para que no te quedes bloqueado escribiendo cada sección desde cero.</p>
+            </article>
+            <article class="card day-card reveal" style="transition-delay:0.2s">
+              <div class="icon">💬</div>
+              <h3>Bonus — Precalificación</h3>
+              <p>Un formulario simple que lleva prospectos directo a WhatsApp para iniciar conversación rápido.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ VALUE + STACK ══════ -->
+      <section>
+        <div class="container split">
+          <div class="card value-card reveal-left">
+            <div class="section-title">
+              <div class="line-deco"></div>
+              <h2>Por qué esta oferta tiene sentido</h2>
+            </div>
+            <div class="list">
+              <div class="list-item">
+                <div class="dot"></div>
+                <div>
+                  <b>Resultado específico</b>
+                  <span>No "aprender páginas web", sino publicar una página funcional en 4 días.</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="dot"></div>
+                <div>
+                  <b>Menor fricción</b>
+                  <span>Usas una plantilla base y un camino guiado en lugar de inventarlo todo.</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="dot"></div>
+                <div>
+                  <b>Identidad con alma</b>
+                  <span>No se trata solo de algo bonito, sino de algo que represente tu visión.</span>
+                </div>
+              </div>
+              <div class="list-item">
+                <div class="dot"></div>
+                <div>
+                  <b>Aplicación inmediata</b>
+                  <span>Terminas con un activo digital real que ya puedes usar para vender o presentarte.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack-card reveal-right">
+            <div class="section-title">
+              <div class="line-deco"></div>
+              <h2>Value stack de ejemplo</h2>
+            </div>
+            <div class="stack">
+              <div class="card stack-card reveal-scale" style="transition-delay:0.05s">
+                <h3>Bootcamp en vivo</h3>
+                <p>4 sesiones intensivas para construir y publicar.</p>
+              </div>
+              <div class="card stack-card reveal-scale" style="transition-delay:0.15s">
+                <h3>Template editable</h3>
+                <p>Base moderna que ahorra horas de diseño y estructura.</p>
+              </div>
+              <div class="card stack-card reveal-scale" style="transition-delay:0.2s">
+                <h3>Guía de copy</h3>
+                <p>Textos ejemplo para mensaje, beneficios y llamado a la acción.</p>
+              </div>
+              <div class="card stack-card reveal-scale" style="transition-delay:0.25s">
+                <h3>Checklist de publicación</h3>
+                <p>Para no olvidar dominio, hosting, enlaces y pruebas finales.</p>
+              </div>
+            </div>
+            <p class="stack-note" style="margin-top:1rem;">Aquí después puedes meter bonos, urgencia, testimonios, casos de transformación o garantía.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ PRICING + FORM ══════ -->
+      <section>
+        <div class="container split">
+          <div class="price-box reveal-left">
+            <div class="tiny" style="font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:0.06em;">Ejemplo de pricing visual</div>
+            <div class="old-price">Valor total percibido: $7,500 MXN</div>
+            <div class="new-price" id="animatedPrice">$1,997 MXN</div>
+            <p class="muted">Puedes ajustar este bloque a preventa, beta founding offer, cupos limitados o aplicación previa.</p>
+            <div class="guarantee">
+              Garantía ejemplo: si completas las 4 sesiones y no logras publicar tu landing, te damos una sesión extra de implementación.
+            </div>
+          </div>
+
+          <div class="card form-card reveal-right" id="formulario">
+            <h3>Formulario de precalificación</h3>
+            <p>Llénalo y al enviarlo se abrirá WhatsApp con un mensaje listo para mandarte directo a tu número.</p>
+
+            <form id="prequalForm">
+              <div class="field">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Andrea López" required />
+              </div>
+
+              <div class="field">
+                <label for="interes">¿Qué es lo que más te llama la atención?</label>
+                <select id="interes" name="interes" required>
+                  <option value="">Selecciona una opción</option>
+                  <option value="Publicar mi primera página sin enredarme">Publicar mi primera página sin enredarme</option>
+                  <option value="Ordenar mi mensaje y mi oferta">Ordenar mi mensaje y mi oferta</option>
+                  <option value="Tener una landing para vender mis servicios">Tener una landing para vender mis servicios</option>
+                  <option value="Crear presencia digital para mi marca personal">Crear presencia digital para mi marca personal</option>
+                  <option value="Aprender a lanzar algo real en internet">Aprender a lanzar algo real en internet</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="perfil">¿Qué describe mejor tu situación hoy?</label>
+                <select id="perfil" name="perfil">
+                  <option value="">Selecciona una opción</option>
+                  <option value="Tengo una idea pero no he empezado">Tengo una idea pero no he empezado</option>
+                  <option value="Ya vendo algo pero no tengo página">Ya vendo algo pero no tengo página</option>
+                  <option value="Tengo página pero no me representa">Tengo página pero no me representa</option>
+                  <option value="Quiero validar una nueva oferta">Quiero validar una nueva oferta</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="mensaje">Cuéntame un poco más</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Ej. Soy coach, ya tengo clientes por recomendación, pero no tengo una página clara para mostrar mi trabajo."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary magnetic">Enviar por WhatsApp</button>
+              <p class="helper">El formulario no guarda datos en una base de datos. Solo arma el mensaje y abre WhatsApp.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ FAQ ══════ -->
+      <section id="faq">
+        <div class="container">
+          <div class="section-title reveal">
+            <div class="line-deco"></div>
+            <h2>Preguntas frecuentes</h2>
+            <p>Este bloque ayuda a reducir objeciones antes de que la persona llegue a WhatsApp.</p>
+          </div>
+
+          <div class="faq">
+            <div class="card faq-item reveal" style="transition-delay:0.05s">
+              <div class="faq-header">
+                <h3>¿Necesito saber programar?</h3>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                <p>No. La idea del bootcamp es simplificar, usar base ya armada y acompañarte para publicar sin convertir esto en una carrera técnica.</p>
+              </div>
+            </div>
+            <div class="card faq-item reveal" style="transition-delay:0.15s">
+              <div class="faq-header">
+                <h3>¿Esto sirve para marca personal y negocios?</h3>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                <p>Sí. La estructura está pensada para cualquiera que necesite presentarse, validar una oferta o captar prospectos con mayor claridad.</p>
+              </div>
+            </div>
+            <div class="card faq-item reveal" style="transition-delay:0.25s">
+              <div class="faq-header">
+                <h3>¿Qué pasa si todavía no tengo claro mi mensaje?</h3>
+                <div class="faq-toggle">+</div>
+              </div>
+              <div class="faq-answer">
+                <p>Precisamente por eso existe el Día 1. No entras con todo resuelto; entras para resolverlo y salir con algo publicado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ CTA FINAL ══════ -->
+      <section class="cta">
+        <div class="container">
+          <div class="cta-box reveal-scale">
+            <div>
+              <h2>Tu página no necesita esperar otros seis meses.</h2>
+              <p class="muted">Usa esta landing como demo, modifica la oferta y conéctala a tu proceso real de venta o aplicación.</p>
+            </div>
+            <a href="#formulario" class="btn btn-primary magnetic">Aplicar al bootcamp</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        © 2026 La Red de Luz · Ejemplo de landing responsiva con enfoque de oferta, precalificación y salida a WhatsApp.
+      </div>
+    </footer>
+  </div>
 
   <script>
-    const form = document.getElementById('prequalForm');
+    // ═══════════════════════════════════════
+    // 1. CUSTOM CURSOR (desktop only)
+    // ═══════════════════════════════════════
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+    const isMobile = window.matchMedia('(max-width: 1020px)').matches;
 
-    form.addEventListener('submit', function (e) {
+    if (!isMobile) {
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+      });
+
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      document.querySelectorAll('a, button, .faq-item, .chip').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+      });
+    }
+
+    // ═══════════════════════════════════════
+    // 2. SCROLL PROGRESS BAR
+    // ═══════════════════════════════════════
+    const progressBar = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      progressBar.style.transform = `scaleX(${scrolled})`;
+    }, { passive: true });
+
+    // ═══════════════════════════════════════
+    // 3. NAV SHOW/HIDE ON SCROLL
+    // ═══════════════════════════════════════
+    const nav = document.getElementById('nav');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      if (current > 80) {
+        nav.classList.add('visible');
+      } else {
+        nav.classList.remove('visible');
+      }
+      lastScroll = current;
+    }, { passive: true });
+
+    // ═══════════════════════════════════════
+    // 4. HERO TEXT — WORD-BY-WORD REVEAL
+    // ═══════════════════════════════════════
+    const heroTitle = document.getElementById('heroTitle');
+    const html = heroTitle.innerHTML;
+
+    // Split text into words while preserving HTML tags
+    let wordIndex = 0;
+    const processed = html.replace(/(>[^<]*<)|(^[^<]*<)|(>[^<]*$)|^([^<]*)$/g, (match) => {
+      return match.replace(/(\S+)/g, (word) => {
+        const delay = 0.3 + wordIndex * 0.05;
+        wordIndex++;
+        return `<span class="hero-word" style="animation-delay:${delay}s">${word}</span>`;
+      });
+    });
+    heroTitle.innerHTML = processed;
+
+    // ═══════════════════════════════════════
+    // 5. INTERSECTION OBSERVER — SCROLL REVEALS
+    // ═══════════════════════════════════════
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    // ═══════════════════════════════════════
+    // 6. COUNTER ANIMATION FOR STATS
+    // ═══════════════════════════════════════
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.count);
+          if (!target) return;
+          let current = 0;
+          const duration = 1200;
+          const step = target / (duration / 16);
+          const tick = () => {
+            current += step;
+            if (current >= target) {
+              el.textContent = target;
+            } else {
+              el.textContent = Math.floor(current);
+              requestAnimationFrame(tick);
+            }
+          };
+          tick();
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    // ═══════════════════════════════════════
+    // 7. 3D TILT EFFECT ON OFFER CARD
+    // ═══════════════════════════════════════
+    if (!isMobile) {
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+          card.style.transition = 'transform 0.6s cubic-bezier(0.33,1,0.68,1)';
+          setTimeout(() => card.style.transition = '', 600);
+        });
+        card.addEventListener('mouseenter', () => {
+          card.style.transition = '';
+        });
+      });
+    }
+
+    // ═══════════════════════════════════════
+    // 8. CONSTELLATION CANVAS (particles + lines)
+    // ═══════════════════════════════════════
+    const canvas = document.getElementById('constellationCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const PARTICLE_COUNT = 50;
+    const MAX_DIST = 120;
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    }
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.r = Math.random() * 2 + 0.5;
+        this.alpha = Math.random() * 0.5 + 0.2;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(196, 181, 253, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function drawLines() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < MAX_DIST) {
+            const alpha = (1 - dist / MAX_DIST) * 0.15;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(139, 92, 246, ${alpha})`;
+            ctx.lineWidth = 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animateConstellation() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      drawLines();
+      requestAnimationFrame(animateConstellation);
+    }
+
+    resizeCanvas();
+    initParticles();
+    animateConstellation();
+    window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+
+    // ═══════════════════════════════════════
+    // 9. MAGNETIC BUTTON EFFECT
+    // ═══════════════════════════════════════
+    if (!isMobile) {
+      document.querySelectorAll('.magnetic').forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0, 0)';
+        });
+      });
+    }
+
+    // ═══════════════════════════════════════
+    // 10. FAQ ACCORDION
+    // ═══════════════════════════════════════
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ═══════════════════════════════════════
+    // 11. PARALLAX ON BACKGROUND ORBS
+    // ═══════════════════════════════════════
+    if (!isMobile) {
+      const orbs = document.querySelectorAll('.orb');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        orbs[0].style.transform = `translate(${Math.sin(y * 0.002) * 30}px, ${y * -0.08}px)`;
+        orbs[1].style.transform = `translate(${Math.cos(y * 0.002) * 25}px, ${y * -0.05}px)`;
+        orbs[2].style.transform = `translate(${Math.sin(y * 0.003) * 20}px, ${y * -0.03}px)`;
+      }, { passive: true });
+    }
+
+    // ═══════════════════════════════════════
+    // 12. SMOOTH NAV LINK HIGHLIGHTING
+    // ═══════════════════════════════════════
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.style.color = '';
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.style.color = 'var(--text)';
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // ═══════════════════════════════════════
+    // 13. WHATSAPP FORM
+    // ═══════════════════════════════════════
+    const form = document.getElementById('prequalForm');
+    form.addEventListener('submit', function(e) {
       e.preventDefault();
 
       const nombre = document.getElementById('nombre').value.trim();
@@ -910,7 +1548,8 @@
 
       const telefono = '526221424577';
 
-      const mensaje = `Hola Javi, quiero aplicar al bootcamp de 4 días de La Red de Luz.%0A%0A` +
+      const mensaje =
+        `Hola Javi, quiero aplicar al bootcamp de 4 días de La Red de Luz.%0A%0A` +
         `Nombre: ${encodeURIComponent(nombre)}%0A` +
         `Qué me llama la atención: ${encodeURIComponent(interes || 'No especificado')}%0A` +
         `Mi situación actual: ${encodeURIComponent(perfil || 'No especificado')}%0A` +
@@ -918,7 +1557,48 @@
 
       const url = `https://wa.me/${telefono}?text=${mensaje}`;
       window.open(url, '_blank');
+
+      // Success animation on button
+      const btn = form.querySelector('button[type="submit"]');
+      btn.textContent = '✓ Abriendo WhatsApp...';
+      btn.style.background = 'linear-gradient(135deg, #22c55e, #059669)';
+      setTimeout(() => {
+        btn.textContent = 'Enviar por WhatsApp';
+        btn.style.background = '';
+      }, 3000);
     });
+
+    // ═══════════════════════════════════════
+    // 14. PRICE COUNTER ANIMATION
+    // ═══════════════════════════════════════
+    const priceEl = document.getElementById('animatedPrice');
+    const priceObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          let current = 0;
+          const target = 1997;
+          const duration = 1500;
+          const startTime = performance.now();
+
+          function easeOut(t) {
+            return 1 - Math.pow(1 - t, 3);
+          }
+
+          function animatePrice(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            current = Math.floor(easeOut(progress) * target);
+            priceEl.textContent = `$${current.toLocaleString('es-MX')} MXN`;
+            if (progress < 1) requestAnimationFrame(animatePrice);
+          }
+
+          requestAnimationFrame(animatePrice);
+          priceObserver.unobserve(priceEl);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    priceObserver.observe(priceEl);
   </script>
 </body>
 </html>
