@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTMM — Prompts para IA Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A;
+    --card: #141414;
+    --code-bg: #1A1610;
+    --gold: #D4A843;
+    --gold-light: #E8C96A;
+    --gold-dark: #A07D2E;
+    --warm: #F5E6C8;
+    --soft-gold: #C9B67D;
+    --text: #E0D5C0;
+    --muted: #9A8E7A;
+    --border: #3D3220;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Libre Franklin', sans-serif; background: var(--bg); color: var(--text); font-weight: 300; line-height: 1.7; }
+  .container { max-width: 800px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.8rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-top: 56px; margin-bottom: 20px; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.3rem; color: var(--gold-light); margin-top: 32px; margin-bottom: 12px; }
+  p { font-size: 0.92rem; line-height: 1.8; margin-bottom: 12px; }
+  .cover { text-align: center; padding: 80px 0 60px; }
+  .cover h1 { border: none; text-transform: none; font-size: 2.8rem; letter-spacing: 0.15em; margin-top: 0; }
+  .cover .sub { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--warm); margin-bottom: 8px; }
+  .cover .small { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; }
+  .divider { text-align: center; color: var(--gold-dark); font-size: 1rem; letter-spacing: 0.5em; margin: 32px 0; }
+  .intro-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+  .intro-table th { background: #2A1F0F; color: var(--gold); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 10px 14px; text-align: left; border: 1px solid var(--border); }
+  .intro-table td { padding: 10px 14px; border: 1px solid var(--border); font-size: 0.88rem; }
+  .intro-table tr:nth-child(even) td { background: #151515; }
+  .intro-table tr:nth-child(odd) td { background: var(--card); }
+  .intro-table td:first-child { color: var(--gold); font-weight: 500; }
+  .prompt-block { margin-bottom: 32px; }
+  .prompt-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.15rem; color: var(--gold); margin-bottom: 10px; }
+  .prompt-title::before { content: '◆ '; color: var(--gold-dark); }
+  .prompt-code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; margin-bottom: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.8; color: var(--warm); white-space: pre-wrap; word-wrap: break-word; }
+  .prompt-tip { font-size: 0.82rem; color: var(--soft-gold); font-style: italic; padding-left: 14px; margin-bottom: 6px; }
+  .prompt-tip::before { content: '💡 '; font-style: normal; }
+  .section-intro { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+  .closing { text-align: center; padding: 48px 0; }
+  .closing .quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--soft-gold); max-width: 500px; margin: 0 auto 24px; }
+  .note { background: rgba(212,168,67,0.06); border-left: 3px solid var(--gold-dark); padding: 12px 16px; margin: 16px 0; font-size: 0.85rem; color: var(--soft-gold); font-style: italic; }
+  @media print { body { background: white; color: #222; } .prompt-code { background: #f5f5f0; color: #333; border-color: #ccc; } h1, h2, .prompt-title { color: #333; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="cover">
+  <p class="small">L A &nbsp; R E D &nbsp; D E &nbsp; L U Z</p>
+  <h1>PROMPTS PARA IA WEB</h1>
+  <p class="sub">Tu kit de prompts para crear páginas web<br>con Inteligencia Artificial como copiloto</p>
+  <div class="divider">◆ &nbsp; ◆ &nbsp; ◆</div>
+  <p class="small">Recurso exclusivo del bootcamp DTMM · De Tu Mente Al Mundo</p>
+  <p class="small">Javier Millán V. · 2026</p>
+</div>
+
+<div class="divider">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+<h1>Cómo Usar Este Documento</h1>
+
+<p>Este documento contiene los prompts exactos que uso para crear páginas web reales con IA. No son prompts genéricos sacados de internet. Son los mismos que utilicé para construir lareddeluz.com, javiermillanv.com, lumikupsicoinfantil.com y vitalbeat.lareddeluz.com.</p>
+
+<p>La idea es simple: copia el prompt, pégalo en Claude o ChatGPT, adapta lo que está entre [corchetes] a tu caso, y revisa lo que genera. No necesitas entender todo el código. Solo necesitas saber qué le estás pidiendo y dónde modificar lo que no te gusta.</p>
+
+<table class="intro-table">
+  <tr><th>Sección</th><th>Para qué sirve</th></tr>
+  <tr><td>1. Tu Mensaje</td><td>Definir qué vas a comunicar en tu página</td></tr>
+  <tr><td>2. HTML</td><td>Generar la estructura de tu página</td></tr>
+  <tr><td>3. CSS</td><td>Darle estilo y diseño profesional</td></tr>
+  <tr><td>4. JavaScript</td><td>Agregar interactividad (WhatsApp, menú, formularios)</td></tr>
+  <tr><td>5. Publicación</td><td>Subir tu página a GitHub Pages</td></tr>
+  <tr><td>6. Iteración</td><td>Corregir y mejorar lo que generó la IA</td></tr>
+</table>
+
+<div class="note">Importante: La IA no es perfecta. A veces genera código con errores o que no se ve como esperabas. Eso es normal. La clave es saber pedirle correcciones. Por eso incluí prompts de iteración al final.</div>
+
+<!-- SECTION 1 -->
+<h1>Sección 1: Tu Mensaje</h1>
+<p class="section-intro">Antes de pedirle código a la IA, necesitas tener claro qué quieres decir.</p>
+
+<div class="prompt-block">
+  <div class="prompt-title">Definir tu propuesta de valor</div>
+  <div class="prompt-code">Soy [tu profesión/lo que haces]. Ayudo a [tipo de personas] a [resultado que les das].
+Necesito una propuesta de valor clara para mi página web en máximo 2 líneas.
+Que sea directa, sin palabras rebuscadas, y que la persona entienda inmediatamente qué gana al contactarme.
+
+Contexto: [describe tu negocio en 3-4 líneas]</div>
+  <p class="prompt-tip">Si no te convence la primera versión, pide: "Dame 5 variaciones más, unas más emocionales y otras más directas."</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Estructurar las secciones de tu página</div>
+  <div class="prompt-code">Voy a crear una página web para [tu negocio/servicio]. Mi audiencia es [describe a tu cliente ideal].
+Quiero que la persona que llegue a mi página [acción deseada: me mande WhatsApp / agende cita / compre].
+
+Sugiéreme la estructura ideal de secciones para mi página, en orden, explicando qué debe ir en cada una.
+Piensa en una página de una sola página (landing page) que se lea de arriba hacia abajo.</div>
+  <p class="prompt-tip">Usa la respuesta como tu mapa antes de escribir código. Copia las secciones a un documento y escribe el texto de cada una.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Escribir el copy de cada sección</div>
+  <div class="prompt-code">Necesito el texto para la sección [nombre de la sección] de mi página web.
+
+Mi negocio: [describe brevemente]
+Mi audiencia: [describe a quién le hablas]
+El tono que quiero: [cercano / profesional / divertido / inspiracional]
+
+Escribe el texto listo para pegar en mi página. Sin placeholder tipo "lorem ipsum". Texto real que pueda usar tal cual.</div>
+  <p class="prompt-tip">Repite este prompt para cada sección. Si el texto se siente genérico, agrega: "Hazlo más personal, como si le estuviera hablando a un amigo."</p>
+</div>
+
+<!-- SECTION 2 -->
+<h1>Sección 2: HTML</h1>
+<p class="section-intro">Ya tienes tu mensaje claro. Ahora convertimos eso en la estructura de tu página.</p>
+
+<div class="prompt-block">
+  <div class="prompt-title">Generar la estructura HTML completa</div>
+  <div class="prompt-code">Crea la estructura HTML completa para una landing page con las siguientes secciones:
+
+1. [Header con logo y menú de navegación]
+2. [Hero con título principal, subtítulo y botón de acción]
+3. [Sobre mí / Sobre nosotros]
+4. [Servicios o productos (lista de 3-4)]
+5. [Testimonios]
+6. [Contacto con botón de WhatsApp]
+7. [Footer con redes sociales]
+
+Usa HTML5 semántico (header, nav, main, section, footer).
+Agrega clases descriptivas en español para que yo entienda qué es cada cosa.
+No incluyas CSS ni JavaScript todavía, solo la estructura HTML.
+
+El texto de cada sección es:
+[PEGA AQUÍ TU COPY DE LA SECCIÓN 1]</div>
+  <p class="prompt-tip">Si la IA incluye CSS inline, dile: "Quita todo el CSS. Solo quiero el HTML puro con clases."</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Agregar un formulario de contacto</div>
+  <div class="prompt-code">Agrégame un formulario de contacto dentro de la sección de contacto de mi página.
+
+Campos que necesito:
+- Nombre (obligatorio)
+- Email (obligatorio)
+- Mensaje (opcional, textarea)
+- Botón de enviar
+
+Solo HTML, sin CSS ni JavaScript. Usa clases descriptivas.</div>
+  <p class="prompt-tip">Si prefieres formulario a WhatsApp en vez de email, usa el prompt de la Sección 4.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Crear tarjetas de servicios/productos</div>
+  <div class="prompt-code">Crea [3/4] tarjetas de servicios para mi página. Cada tarjeta debe tener:
+- Un emoji o ícono representativo
+- Título del servicio
+- Descripción de 2-3 líneas
+- Botón o link de "Más información"
+
+Mis servicios son:
+1. [Nombre y descripción breve]
+2. [Nombre y descripción breve]
+3. [Nombre y descripción breve]
+
+Solo HTML con clases descriptivas. Sin CSS.</div>
+</div>
+
+<!-- SECTION 3 -->
+<h1>Sección 3: CSS</h1>
+<p class="section-intro">Tu página tiene estructura. Ahora la hacemos verse profesional.</p>
+
+<div class="prompt-block">
+  <div class="prompt-title">Estilizar tu página completa</div>
+  <div class="prompt-code">Tengo esta estructura HTML [pega tu HTML aquí o describe las secciones].
+
+Crea un archivo CSS externo completo que incluya:
+- Variables CSS con mi paleta de colores: primario [color], secundario [color], fondo [color], texto [color]
+- Tipografía de Google Fonts: [nombre de la fuente] para títulos y [nombre] para cuerpo
+- Diseño responsive (que se vea bien en celular y computadora)
+- Flexbox para el layout del header y las tarjetas de servicios
+- Espaciado consistente (padding y margin)
+- Que se vea moderno y limpio
+
+Dame también la línea de link que debo poner en mi HTML para importar las fuentes de Google.</div>
+  <p class="prompt-tip">Si no sabes qué colores usar, pide: "Sugiere una paleta de 4 colores que transmita [confianza / energía / calma] para un negocio de [tu nicho]."</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Hacer tu página responsive</div>
+  <div class="prompt-code">Mi página se ve bien en computadora pero en celular se ve mal.
+Aquí está mi CSS actual [pega tu CSS].
+
+Agrega media queries para que:
+- En celular (menos de 768px): el menú se apile verticalmente, las tarjetas vayan una debajo de otra, el texto sea legible sin hacer zoom
+- En tablet (768px a 1024px): las tarjetas se muestren en 2 columnas
+- En desktop (más de 1024px): se vea como está ahora</div>
+  <p class="prompt-tip">Prueba tu página en el celular real, no solo en la vista de desarrollador del navegador.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Mejorar el diseño visual</div>
+  <div class="prompt-code">Mi página funciona pero se ve muy básica. Quiero que se vea más profesional.
+
+Aquí está mi CSS [pega tu CSS].
+
+Mejóralo agregando:
+- Sombras sutiles en las tarjetas (box-shadow)
+- Bordes redondeados donde haga sentido
+- Transiciones suaves en los botones al pasar el mouse
+- Un gradiente sutil en el hero o en el fondo
+- Mejor espaciado entre secciones
+
+No cambies la estructura, solo mejora lo visual.</div>
+  <p class="prompt-tip">Si se ve "demasiado", pide: "Hazlo más sutil. Menos sombras, menos gradiente, más limpio."</p>
+</div>
+
+<!-- SECTION 4 -->
+<h1>Sección 4: JavaScript</h1>
+<p class="section-intro">Tu página se ve profesional. Ahora la hacemos funcionar como herramienta de ventas.</p>
+
+<div class="prompt-block">
+  <div class="prompt-title">Botón de WhatsApp con mensaje pre-armado</div>
+  <div class="prompt-code">Crea un botón de WhatsApp para mi página web.
+
+Mi número de WhatsApp: [tu número con código de país, ej: 5213312345678]
+Mensaje pre-armado: "Hola, vi tu página y me interesa [tu servicio]. ¿Me podrías dar más información?"
+
+El botón debe:
+- Estar fijo en la esquina inferior derecha de la pantalla
+- Tener el ícono de WhatsApp (usa un emoji o SVG)
+- Ser verde (#25D366)
+- Funcionar en celular y computadora
+
+Dame el HTML, CSS y JavaScript necesarios.</div>
+  <p class="prompt-tip">Cambia el número y el mensaje pre-armado a los tuyos. Pruébalo en tu celular para verificar que abre WhatsApp correctamente.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Menú hamburguesa para celular</div>
+  <div class="prompt-code">Crea un menú hamburguesa responsive para mi página.
+
+En computadora: el menú se muestra horizontal normal.
+En celular (menos de 768px): el menú se oculta y aparece un ícono de hamburguesa (☰). Al hacer clic, el menú se despliega verticalmente.
+
+Mi menú tiene estos links: [Inicio, Servicios, Sobre Mí, Contacto]
+
+Que funcione solo con JavaScript vanilla (sin librerías). Dame HTML, CSS y JS.</div>
+  <p class="prompt-tip">Si el menú no se cierra al hacer clic en un link, agrega: "Haz que el menú se cierre automáticamente cuando el usuario haga clic en cualquier link."</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Formulario que envía datos a WhatsApp</div>
+  <div class="prompt-code">Crea un formulario de contacto que al enviarse, abra WhatsApp con los datos del formulario.
+
+Campos:
+- Nombre
+- Teléfono
+- Servicio que le interesa (selector con opciones: [lista tus servicios])
+- Mensaje opcional
+
+Mi número de WhatsApp: [número con código de país]
+
+Al hacer clic en "Enviar", debe abrir WhatsApp con un mensaje formateado así:
+"Hola, soy [nombre]. Me interesa el servicio de [servicio seleccionado]. Mi teléfono es [teléfono]. [Mensaje adicional]"
+
+Incluye validación básica (que nombre y teléfono no estén vacíos).</div>
+  <p class="prompt-tip">Este formulario NO necesita backend ni base de datos. Todo se maneja directo con WhatsApp.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Scroll suave entre secciones</div>
+  <div class="prompt-code">Agrega scroll suave a mi página para que cuando el usuario haga clic en un link del menú, la página se desplace suavemente a esa sección en vez de saltar.
+
+Mis secciones tienen estos IDs: [inicio, servicios, sobre-mi, contacto]
+Mi menú tiene links con href apuntando a esos IDs.
+
+Usa JavaScript vanilla y CSS (scroll-behavior: smooth).</div>
+</div>
+
+<!-- SECTION 5 -->
+<h1>Sección 5: Publicación</h1>
+<p class="section-intro">Tu página está lista. Estos prompts te ayudan con los pasos técnicos de publicación.</p>
+
+<div class="prompt-block">
+  <div class="prompt-title">Comandos de Git paso a paso</div>
+  <div class="prompt-code">Explícame los comandos de Git que necesito para subir mi página web a GitHub, como si nunca hubiera usado Git en mi vida.
+
+Mi proyecto está en una carpeta llamada [nombre-carpeta] en mi escritorio.
+Ya tengo cuenta de GitHub y un repositorio vacío llamado [nombre-repositorio].
+
+Dame los comandos exactos en orden, con una explicación corta de qué hace cada uno.
+Hazlo tipo receta de cocina: paso 1, paso 2, etc.</div>
+  <p class="prompt-tip">Copia y pega cada comando tal cual en tu terminal. Si algo falla, copia el error y pégalo en la IA para que te ayude.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">SEO básico para tu página</div>
+  <div class="prompt-code">Necesito las meta tags básicas de SEO para mi página web.
+
+Mi página es sobre: [descripción de tu negocio]
+Mi audiencia: [a quién le hablo]
+Palabras clave que me describen: [lista 5-8 palabras]
+
+Dame:
+- El title tag optimizado
+- La meta description (máximo 155 caracteres)
+- Las meta keywords
+- El Open Graph para redes sociales (og:title, og:description, og:image)
+
+Todo listo para copiar y pegar en el head de mi HTML.</div>
+</div>
+
+<!-- SECTION 6 -->
+<h1>Sección 6: Iteración y Correcciones</h1>
+<p class="section-intro">La IA no siempre genera código perfecto. Estos prompts te ayudan a corregir y mejorar. Esta es la sección que más vas a usar después del bootcamp.</p>
+
+<div class="prompt-block">
+  <div class="prompt-title">Cuando algo no se ve como esperabas</div>
+  <div class="prompt-code">Mi página no se ve como quiero. Te muestro lo que tengo y lo que quiero:
+
+Lo que tengo: [describe cómo se ve ahora]
+Lo que quiero: [describe cómo quieres que se vea]
+
+Aquí está mi código:
+HTML: [pega tu HTML]
+CSS: [pega tu CSS]
+
+¿Qué debo cambiar para que se vea como quiero? Dame solo los cambios específicos, no me reescribas todo el código.</div>
+  <p class="prompt-tip">Mientras más específico seas describiendo el problema, mejor te ayuda la IA. "Se ve feo" no ayuda. "El texto se sale del contenedor en celular" sí.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Cuando hay un error y no sabes qué es</div>
+  <div class="prompt-code">Tengo un error en mi página web. [Describe qué pasa: no carga, se ve roto, un botón no funciona, etc.]
+
+Aquí está mi código:
+[Pega el código relevante]
+
+También pegué este error de la consola del navegador:
+[Pega el error si hay uno]
+
+Explícame qué está mal y cómo arreglarlo. Explícamelo simple, no soy programador.</div>
+  <p class="prompt-tip">Para ver errores de consola: click derecho en tu página → Inspeccionar → pestaña Console. Los errores aparecen en rojo.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Cuando quieres cambiar algo específico</div>
+  <div class="prompt-code">En mi página web necesito cambiar [lo que quieres cambiar].
+
+Aquí está el código donde creo que está: [pega la sección relevante]
+
+Dime exactamente qué línea(s) debo modificar y por qué.
+No me des todo el código de nuevo, solo la parte que cambia.</div>
+  <p class="prompt-tip">Esto es lo que más vas a usar. La IA generó tu página, ahora tú la ajustas con este prompt.</p>
+</div>
+
+<div class="prompt-block">
+  <div class="prompt-title">Pedir mejoras generales</div>
+  <div class="prompt-code">Revisa mi página web completa y dime:
+
+1. ¿Qué se puede mejorar visualmente?
+2. ¿Hay errores de HTML o CSS que deba corregir?
+3. ¿Se ve bien en celular?
+4. ¿El flujo hacia el CTA (botón de WhatsApp) es claro?
+
+Aquí está mi código:
+HTML: [pega HTML]
+CSS: [pega CSS]
+JS: [pega JS]
+
+Dame sugerencias ordenadas de más importante a menos importante.</div>
+  <p class="prompt-tip">Haz esto una vez a la semana durante el primer mes. Tu página va a mejorar mucho con iteraciones pequeñas.</p>
+</div>
+
+<div class="divider">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+<div class="closing">
+  <h2 style="color: var(--gold); border: none;">La Red de Luz</h2>
+  <p class="quote">Un nodo solo puede brillar, pero cuando se conecta con otros, ilumina todo a su alrededor.</p>
+  <p style="color: var(--text); font-size: 0.9rem;">Estos prompts son tuyos para siempre. Úsalos, modifícalos, compártelos con quien necesite amplificar su voz en internet.</p>
+  <p style="color: var(--muted); font-size: 0.82rem; margin-top: 24px;">detumentealmundo.lareddeluz.com · Javier Millán V. · 2026</p>
+</div>
+
+</div>
+</body>
+</html>

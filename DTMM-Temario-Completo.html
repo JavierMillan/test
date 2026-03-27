@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTMM — Notas del Instructor</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --card: #141414;
+      --code-bg: #1A1610;
+      --gold: #D4A843;
+      --gold-light: #E8C96A;
+      --gold-dark: #A07D2E;
+      --warm: #F5E6C8;
+      --soft-gold: #C9B67D;
+      --text: #E0D5C0;
+      --muted: #9A8E7A;
+      --border: #3D3220;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Libre Franklin', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .cover {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+
+    .cover .brand {
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .25em;
+    }
+
+    .cover h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      color: var(--gold);
+      letter-spacing: .1em;
+      margin: 20px 0 6px;
+    }
+
+    .cover .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--warm);
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--gold-dark);
+      letter-spacing: .5em;
+      margin: 28px 0;
+    }
+
+    .day-header {
+      margin-top: 52px;
+      padding: 18px 22px;
+      background: linear-gradient(135deg, #1a1508, #141414);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+    }
+
+    .day-header .day-label {
+      font-size: .68rem;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .day-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--warm);
+      margin-bottom: 3px;
+    }
+
+    .day-header .day-desc {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .block-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      margin-top: 28px;
+      margin-bottom: 4px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-card {
+      margin: 16px 0;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .topic-card .t-name {
+      font-weight: 500;
+      font-size: .95rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .topic-card .t-key {
+      font-size: .85rem;
+      color: var(--warm);
+      margin-bottom: 6px;
+    }
+
+    .topic-card .t-key strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+
+    .topic-card .t-analogy {
+      font-size: .84rem;
+      color: var(--soft-gold);
+      font-style: italic;
+      padding: 8px 12px;
+      background: rgba(212, 168, 67, .05);
+      border-left: 2px solid var(--gold-dark);
+      margin: 8px 0;
+    }
+
+    .topic-card .t-example {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      color: var(--warm);
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.6;
+    }
+
+    .topic-card .t-say {
+      font-size: .84rem;
+      color: var(--text);
+      padding: 6px 12px;
+      border-left: 2px solid var(--soft-gold);
+      margin: 8px 0;
+    }
+
+    .topic-card .t-say::before {
+      content: '🗣️ Di algo como: ';
+      font-weight: 500;
+      color: var(--soft-gold);
+    }
+
+    .topic-card .t-do {
+      font-size: .84rem;
+      color: var(--text);
+      margin: 4px 0 4px 16px;
+    }
+
+    .topic-card .t-do::before {
+      content: '→ ';
+      color: var(--gold-dark);
+    }
+
+    .topic-card .t-warn {
+      font-size: .82rem;
+      color: #c47a7a;
+      font-style: italic;
+      margin: 6px 0;
+    }
+
+    .topic-card .t-warn::before {
+      content: '⚠️ ';
+    }
+
+    .entregable {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: rgba(212, 168, 67, .06);
+      border: 1px dashed var(--border);
+      border-radius: 4px;
+      font-size: .88rem;
+    }
+
+    .entregable strong {
+      color: var(--gold);
+    }
+
+    .entregable span {
+      color: var(--soft-gold);
+    }
+
+    .note {
+      font-size: .82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 8px 0 12px 0;
+    }
+
+    .closing {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #222;
+      }
+
+      .topic-card {
+        background: #f9f9f6;
+        border-color: #ddd;
+      }
+
+      .t-name {
+        color: #333 !important;
+      }
+
+      .t-example {
+        background: #f5f5f0;
+        color: #333;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="cover">
+      <p class="brand">L A &nbsp; R E D &nbsp; D E &nbsp; L U Z</p>
+      <h1>DTMM — Notas del Instructor</h1>
+      <p class="sub">Guía completa para impartir el bootcamp</p>
+      <p style="font-size:.82rem;color:var(--muted);margin-top:16px;">Puntos clave · Analogías · Ejemplos · Lo que decir
+        · Lo que mostrar</p>
+    </div>
+    <div class="divider">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+    <!-- ==================== DIA 0 ==================== -->
+    <div class="day-header">
+      <div class="day-label">Pre-trabajo</div>
+      <h2>Día 0 · Antes del Bootcamp</h2>
+      <div class="day-desc">Material asíncrono. Ellos lo hacen solos. Tú solo verificas que lleguen listos.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Lectura de Ebooks 1 y 2</div>
+      <div class="t-key"><strong>Qué logra:</strong> Que lleguen al Día 1 sabiendo qué es HTML, CSS, JS a nivel
+        conceptual. No expertos, pero sin miedo.</div>
+      <div class="t-key"><strong>Lo mínimo que deben sacar:</strong> HTML es estructura (los huesos), CSS es diseño (la
+        ropa), JS es comportamiento (el cerebro). Todo son rectángulos dentro de rectángulos.</div>
+      <div class="t-warn">No asumas que todos lo leyeron. El Día 1 haz un repaso de 10 min para nivelar sin aburrir a
+        los que sí leyeron.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Instalación de herramientas</div>
+      <div class="t-key"><strong>Qué instalan:</strong> VS Code + extensión Live Server + extensión Prettier + cuenta de
+        GitHub.</div>
+      <div class="t-key"><strong>Formato:</strong> PDF con capturas paso a paso o video de 5 min. Que sea imposible
+        perderse.</div>
+      <div class="t-say">"Si ya tienes VS Code instalado, perfecto. Si no, sigue la guía. Si te atoras, manda captura al
+        grupo y te ayudamos antes del Día 1."</div>
+      <div class="t-warn">Siempre hay alguien que llega sin instalar nada. Ten un plan B: 5 min al inicio del Día 1 para
+        resolver instalaciones pendientes mientras los demás hacen el ejercicio de mensaje.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Cómo hablarle a la IA</div>
+      <div class="t-key"><strong>Puntos clave:</strong> La IA no lee mentes. Mientras más contexto le des, mejor
+        responde. Siempre describe: qué quieres, para qué es, cómo quieres que se vea, qué tecnología usas.</div>
+      <div class="t-analogy">"Imagina que la IA es un albañil muy hábil pero que no sabe leer planos. Si le dices 'hazme
+        una casa' te va a hacer algo, pero probablemente no lo que tenías en mente. Si le dices 'hazme una casa de 2
+        pisos, 3 recámaras, cocina abierta, estilo minimalista, en un terreno de 10x20' — ahí sí te da algo útil."</div>
+      <div class="t-example">Prompt malo: "Hazme una página web"
+
+        Prompt bueno: "Crea la estructura HTML de una landing page para una psicóloga infantil. Las secciones son:
+        header con logo y menú, hero con título 'Psicología infantil con amor', sección de servicios (3 tarjetas),
+        testimonios y contacto con botón de WhatsApp. Usa HTML5 semántico. Solo HTML, sin CSS."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Ejercicio de reflexión: Tu mensaje</div>
+      <div class="t-key"><strong>Las 4 preguntas:</strong> ¿Qué ofreces? ¿A quién? ¿Por qué tú y no otro? ¿Qué quieres
+        que haga la persona al llegar a tu página?</div>
+      <div class="t-say">"No tiene que ser perfecto. No estás escribiendo tu biografía. Solo necesito que llegues con
+        algo real, aunque sea en borrador, para que el Día 1 no escribamos lorem ipsum en tu página."</div>
+      <div class="t-analogy">"Es como cuando vas al arquitecto. Antes de que dibuje planos, te pregunta: ¿cuántas
+        recámaras? ¿cocina abierta o cerrada? ¿para cuántas personas? Si no sabes eso, el arquitecto no puede hacer
+        nada. Tu página es igual."</div>
+    </div>
+
+    <!-- ==================== DIA 1 ==================== -->
+    <div class="day-header">
+      <div class="day-label">Sesión en vivo</div>
+      <h2>Día 1 · Tu Mensaje + HTML</h2>
+      <div class="day-desc">Primero el qué, después el cómo.</div>
+    </div>
+
+    <p class="block-title">Bloque A: Tu Mensaje (Básico)</p>
+
+    <div class="topic-card">
+      <div class="t-name">Revisión del ejercicio previo</div>
+      <div class="t-key"><strong>Dinámica:</strong> Cada alumno comparte en 1-2 min qué ofrece y a quién. Tú y el grupo
+        dan retroalimentación rápida: ¿se entiende? ¿es claro? ¿le hablarías por WhatsApp después de leer eso?</div>
+      <div class="t-say">"No estamos buscando perfección. Estamos buscando claridad. Si tu mamá lee tu propuesta y
+        entiende qué haces, vas bien."</div>
+      <div class="t-do">Si alguien no hizo el ejercicio, dale 5 min para escribir algo rápido mientras revisas a los
+        demás.</div>
+      <div class="t-do">Si alguien tiene una propuesta muy vaga ("hago cosas bonitas"), ayúdale con preguntas: "¿Qué
+        tipo de cosas? ¿Para quién? ¿Qué problema les resuelves?"</div>
+      <div class="t-warn">No dejes que esta parte se extienda demasiado. Máximo 20-25 min para todo el grupo. El mensaje
+        se va a refinar durante todo el bootcamp y especialmente en el Día 4.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Define tu página en papel</div>
+      <div class="t-key"><strong>Ejercicio:</strong> Cada alumno escribe en un documento de texto (no en código) las
+        secciones de su página con el texto real que va en cada una.</div>
+      <div class="t-key"><strong>Secciones típicas:</strong> Hero (título + subtítulo + botón), Sobre mí,
+        Servicios/Productos (3-4 tarjetas), Testimonios (si tienen), Contacto/CTA.</div>
+      <div class="t-analogy">"Antes de construir una casa, el arquitecto dibuja en papel. Nadie agarra ladrillos sin
+        tener un plano. Tu página es igual: primero el contenido en texto, después el código."</div>
+      <div class="t-say">"Abran un documento de texto plano. Nada de Word ni Google Docs con formato. Texto simple.
+        Escriban sección por sección lo que quieren que diga su página. Si se atoran, usen el prompt de 'Escribir copy
+        de sección' del PDF de prompts."</div>
+      <div class="t-do">Muestra tu propia página (javiermillanv.com o lumikupsicoinfantil.com) y señala las secciones:
+        "Miren, aquí está el hero, aquí sobre mí, aquí servicios, aquí contacto. Su página va a tener esta misma
+        estructura pero con SU contenido."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Tu CTA principal</div>
+      <div class="t-key"><strong>Punto clave:</strong> Toda página necesita UNA acción principal. ¿Qué quieres que haga
+        la persona? Si la respuesta es "no sé", la página no va a funcionar.</div>
+      <div class="t-key"><strong>Opciones comunes:</strong> Mandar WhatsApp (90% de los casos para esta audiencia),
+        llenar formulario, agendar cita (Calendly), llamar por teléfono.</div>
+      <div class="t-analogy">"Tu página es un vendedor que trabaja 24/7. Pero un vendedor que solo te cuenta su historia
+        y nunca te dice 'y si te interesa, aquí está mi número' es un vendedor que no vende. El CTA es ese momento."
+      </div>
+      <div class="t-say">"Para la mayoría de ustedes, el CTA va a ser WhatsApp. Es gratis, todos lo tienen, y es la
+        forma más directa de cerrar una venta en México. Vamos a hacer que su página tenga un botón que abra WhatsApp
+        con un mensaje ya armado."</div>
+    </div>
+
+    <p class="block-title">Bloque B: HTML Fundamental</p>
+
+    <div class="topic-card">
+      <div class="t-name">Repaso rápido de estructura HTML</div>
+      <div class="t-key"><strong>Qué cubrir:</strong> DOCTYPE (le dice al navegador "esto es HTML5"), html (la caja
+        grande), head (lo invisible: título, meta), body (lo visible). Meta viewport (que se vea bien en celular).</div>
+      <div class="t-example">&lt;!DOCTYPE html&gt;
+        &lt;html lang="es"&gt;
+        &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+        &lt;title&gt;Mi Negocio - Lo que hago&lt;/title&gt;
+        &lt;/head&gt;
+        &lt;body&gt;
+        &lt;!-- Todo lo visible va aquí --&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;</div>
+      <div class="t-analogy">"El head es como los pensamientos de la página: no se ven pero influyen en todo. El body es
+        el cuerpo: lo que la gente ve y toca."</div>
+      <div class="t-do">Abre VS Code, crea un archivo index.html, escribe esto en vivo. Muestra con Live Server cómo se
+        actualiza el navegador en tiempo real.</div>
+      <div class="t-warn">No te extiendas aquí. Si leyeron el Ebook 1 ya lo vieron. Máximo 10 min. Es solo para que
+        todos estén en la misma página (literalmente).</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">HTML semántico</div>
+      <div class="t-key"><strong>Las 6 etiquetas que importan:</strong> header (cabecera), nav (menú), main (contenido
+        principal), section (secciones), article (contenido independiente), footer (pie de página).</div>
+      <div class="t-key"><strong>Por qué importa:</strong> Google lee estas etiquetas para entender tu página. Un div no
+        le dice nada. Un header le dice "esto es la cabecera". Eso es SEO gratis.</div>
+      <div class="t-analogy">"Los divs son cajas sin etiqueta. Imagina que llegas a un supermercado y todos los
+        productos están en cajas iguales sin nombre. No encuentras nada. HTML semántico es ponerle etiqueta a cada caja:
+        'frutas', 'carnes', 'lácteos'."</div>
+      <div class="t-example">&lt;!-- MAL: cajas sin nombre --&gt;
+        &lt;div&gt;
+        &lt;div&gt;Logo y menú&lt;/div&gt;
+        &lt;div&gt;Contenido principal&lt;/div&gt;
+        &lt;div&gt;Pie de página&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- BIEN: cada cosa con su nombre --&gt;
+        &lt;header&gt;Logo y menú&lt;/header&gt;
+        &lt;main&gt;Contenido principal&lt;/main&gt;
+        &lt;footer&gt;Pie de página&lt;/footer&gt;</div>
+      <div class="t-do">Muestra los dos ejemplos lado a lado. Pregunta: "Si fueras Google, ¿cuál entiendes mejor?"</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Etiquetas esenciales</div>
+      <div class="t-key"><strong>Solo las que van a usar:</strong></div>
+      <div class="t-do">h1-h6: Títulos (h1 = el más importante, solo 1 por página, h2 = subtítulos de sección)</div>
+      <div class="t-do">p: Párrafos de texto</div>
+      <div class="t-do">a: Links (href="URL" para links externos, href="#seccion" para navegación interna)</div>
+      <div class="t-do">img: Imágenes (src="ruta" alt="descripción"). El alt es importante para accesibilidad y SEO
+      </div>
+      <div class="t-do">ul/ol + li: Listas (ul = sin número, ol = con número)</div>
+      <div class="t-do">button: Botones (para acciones con JS, no para links)</div>
+      <div class="t-do">div: Contenedor genérico cuando no hay etiqueta semántica que aplique</div>
+      <div class="t-do">span: Para estilar una palabra dentro de un párrafo</div>
+      <div class="t-say">"No necesitan memorizar todas las etiquetas de HTML. Son más de 100. Ustedes van a usar unas
+        15. Y cuando necesiten una que no conocen, le preguntan a la IA."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Formularios básicos</div>
+      <div class="t-key"><strong>Lo que necesitan saber:</strong> form (contenedor), input (campo de texto), textarea
+        (campo largo), button type="submit" (enviar). Atributos: placeholder, required, name.</div>
+      <div class="t-example">&lt;form&gt;
+        &lt;input type="text" name="nombre" placeholder="Tu nombre" required&gt;
+        &lt;input type="email" name="email" placeholder="Tu email" required&gt;
+        &lt;textarea name="mensaje" placeholder="Tu mensaje"&gt;&lt;/textarea&gt;
+        &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+        &lt;/form&gt;</div>
+      <div class="t-say">"Por ahora el formulario no hace nada al enviarse. Eso lo conectamos con JavaScript el Día 3
+        para que mande los datos a WhatsApp."</div>
+      <div class="t-analogy">"Un formulario sin JavaScript es como un buzón de sugerencias sin ranura. Se ve bonito pero
+        no funciona. El JS es la ranura."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Primer prompt a la IA</div>
+      <div class="t-key"><strong>El momento clave del Día 1.</strong> Toman el copy que escribieron en el Bloque A y se
+        lo dan a la IA para que genere la estructura HTML.</div>
+      <div class="t-key"><strong>Flujo:</strong> 1) Copian su texto del documento. 2) Usan el prompt de "Generar
+        estructura HTML" del PDF de prompts. 3) Pegan lo que la IA generó en VS Code. 4) Abren con Live Server. 5) Ven
+        su página (fea, sin estilos, pero con su contenido).</div>
+      <div class="t-say">"Este es el momento mágico. Van a ver su contenido en un navegador por primera vez. Se ve feo,
+        sin colores, sin diseño. Pero ES su página. Mañana la vestimos."</div>
+      <div class="t-do">Hazlo tú primero en pantalla compartida con un ejemplo ficticio. Luego deja que ellos lo hagan
+        con su contenido.</div>
+      <div class="t-do">Revisa que la IA no haya metido CSS inline. Si lo hizo, enséñales a decir: "Quita el CSS, solo
+        quiero HTML puro."</div>
+      <div class="t-do">Camina por el código con ellos: "¿Ven este header? Ahí está su menú. ¿Ven esta section? Ahí
+        están sus servicios. Esto es lo que la IA generó, y ustedes ahora saben qué es cada cosa."</div>
+      <div class="t-warn">Algunos van a querer que se vea bonita ya. Frena eso: "Mañana. Hoy es estructura. CSS es otro
+        día."</div>
+    </div>
+
+    <div class="entregable">
+      <strong>Entregable del Día 1: </strong><span>Archivo index.html con la estructura de su página y su contenido
+        real. Sin estilos. El mensaje está ahí.</span>
+    </div>
+
+    <!-- ==================== DIA 2 ==================== -->
+    <div class="day-header">
+      <div class="day-label">Sesión en vivo</div>
+      <h2>Día 2 · CSS (Diseño y Estilo)</h2>
+      <div class="day-desc">De feo a profesional. Hoy es el día más visual.</div>
+    </div>
+
+    <p class="block-title">Bloque A: CSS Fundamental</p>
+
+    <div class="topic-card">
+      <div class="t-name">Conectar CSS al HTML</div>
+      <div class="t-key"><strong>3 formas:</strong> Inline (style="..." directo en la etiqueta), Internal (bloque style
+        en el head), External (archivo .css separado con link). Usamos external siempre.</div>
+      <div class="t-example">&lt;!-- En el head de tu HTML --&gt;
+        &lt;link rel="stylesheet" href="styles.css"&gt;</div>
+      <div class="t-analogy">"Inline es como llevar tu ropa pegada al cuerpo. Internal es como tener toda tu ropa en una
+        maleta dentro de tu casa. External es como tener un clóset separado y organizado. Nosotros usamos el clóset."
+      </div>
+      <div class="t-do">Crea el archivo styles.css, conéctalo al HTML, cambia el color del body para demostrar que
+        funciona.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Selectores y propiedades esenciales</div>
+      <div class="t-key"><strong>3 selectores:</strong> Elemento (h1 { }), Clase (.mi-clase { }), ID (#mi-id { }). Las
+        clases se usan para cosas repetibles, los IDs para cosas únicas.</div>
+      <div class="t-key"><strong>Las propiedades que resuelven el 80%:</strong></div>
+      <div class="t-do">color — color del texto</div>
+      <div class="t-do">background-color — color de fondo</div>
+      <div class="t-do">font-family — tipografía</div>
+      <div class="t-do">font-size — tamaño de letra</div>
+      <div class="t-do">font-weight — grosor (bold, normal, 300, 700)</div>
+      <div class="t-do">margin — espacio FUERA del elemento</div>
+      <div class="t-do">padding — espacio DENTRO del elemento</div>
+      <div class="t-do">border — borde visible</div>
+      <div class="t-do">border-radius — esquinas redondeadas</div>
+      <div class="t-do">text-align — alinear texto (center, left, right)</div>
+      <div class="t-do">width / max-width — ancho del elemento</div>
+      <div class="t-say">"Con estas 11 propiedades pueden diseñar el 80% de cualquier página. Las otras las buscan
+        cuando las necesiten."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Variables CSS</div>
+      <div class="t-key"><strong>Concepto:</strong> Defines tus colores una vez en :root y los reutilizas en todo el CSS
+        con var(--nombre).</div>
+      <div class="t-example">:root {
+        --color-primario: #2c3e50;
+        --color-acento: #D4A843;
+        --color-fondo: #f5f5f5;
+        --color-texto: #333333;
+        }
+
+        h1 { color: var(--color-primario); }
+        .boton { background: var(--color-acento); }</div>
+      <div class="t-analogy">"Es como guardar tu color favorito en un frasquito con nombre. En vez de recordar #2c3e50
+        cada vez, solo dices 'dame el primario'. Y si un día quieres cambiar el color de toda tu página, solo cambias el
+        frasquito."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Google Fonts</div>
+      <div class="t-key"><strong>Pasos:</strong> 1) Ir a fonts.google.com 2) Elegir 2 fuentes: una para títulos
+        (display) y una para texto (sans-serif) 3) Copiar el link y pegarlo en el head del HTML 4) Usarla en CSS con
+        font-family.</div>
+      <div class="t-key"><strong>Combinaciones que funcionan:</strong> Montserrat + Open Sans, Playfair Display + Lato,
+        Raleway + Libre Franklin, Cormorant Garamond + Libre Franklin.</div>
+      <div class="t-say">"La tipografía es como la voz de tu página. Arial dice 'genérico'. Playfair Display dice
+        'elegante'. Montserrat dice 'moderno y limpio'. Elijan una voz que represente su marca."</div>
+      <div class="t-do">Muestra fonts.google.com en vivo. Elige una fuente, copia el link, pégalo, cambia el
+        font-family. Que vean el cambio instantáneo.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Colores y paletas</div>
+      <div class="t-key"><strong>Herramientas:</strong> coolors.co (generador de paletas), color.adobe.com (rueda de
+        color). Solo necesitan 4 colores: primario, acento, fondo, texto.</div>
+      <div class="t-key"><strong>Psicología básica:</strong> Azul = confianza. Verde = salud/naturaleza. Dorado =
+        premium. Rojo = urgencia. Negro = elegancia. Naranja = energía.</div>
+      <div class="t-say">"No se compliquen. 4 colores es suficiente. Primario para títulos y header, acento para botones
+        y cosas que quieres que resalten, fondo para el background, y texto para los párrafos."</div>
+      <div class="t-do">Abre coolors.co, genera paletas en vivo, muestra cómo se aplican a una página real.</div>
+    </div>
+
+    <p class="block-title">Bloque B: Layout y Responsive</p>
+
+    <div class="topic-card">
+      <div class="t-name">Box Model</div>
+      <div class="t-key"><strong>Concepto:</strong> Cada elemento HTML es una caja con 4 capas: content (el contenido),
+        padding (espacio interior), border (borde), margin (espacio exterior).</div>
+      <div class="t-analogy">"Piensa en un cuadro colgado en la pared. El contenido es la foto. El padding es el espacio
+        entre la foto y el marco. El border es el marco. El margin es el espacio entre el marco y la pared."</div>
+      <div class="t-do">Abre DevTools del navegador (click derecho → Inspeccionar), selecciona un elemento y muestra el
+        diagrama de box model. Cambia padding y margin en vivo para que vean el efecto.</div>
+      <div class="t-key"><strong>Truco importante:</strong> box-sizing: border-box; hace que padding y border se
+        incluyan dentro del ancho total. Siempre usarlo.</div>
+      <div class="t-example">* {
+        box-sizing: border-box; /* Ponlo al inicio de tu CSS. Siempre. */
+        }</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Flexbox</div>
+      <div class="t-key"><strong>Los 5 conceptos que resuelven casi cualquier layout:</strong></div>
+      <div class="t-do">display: flex; — activa flexbox en el contenedor</div>
+      <div class="t-do">justify-content — alinea horizontalmente (center, space-between, space-around)</div>
+      <div class="t-do">align-items — alinea verticalmente (center, flex-start, flex-end)</div>
+      <div class="t-do">gap — espacio entre elementos</div>
+      <div class="t-do">flex-direction — dirección (row = horizontal, column = vertical)</div>
+      <div class="t-analogy">"Flexbox es como acomodar personas en una fila para la foto. justify-content es 'júntense'
+        o 'sepárense'. align-items es 'agáchense' o 'párense'. flex-direction es '¿fila o columna?'."</div>
+      <div class="t-example">.header {
+        display: flex;
+        justify-content: space-between; /* Logo a la izq, menú a la der */
+        align-items: center; /* Centrado vertical */
+        padding: 1rem 2rem;
+        }
+
+        .servicios {
+        display: flex;
+        gap: 2rem; /* Espacio entre tarjetas */
+        justify-content: center;
+        flex-wrap: wrap; /* Si no caben, bajan a la sig línea */
+        }</div>
+      <div class="t-do">Muestra en vivo: toma el header de la página de un alumno, aplica flex, mueve cosas. Que vean la
+        magia.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">CSS Grid básico</div>
+      <div class="t-key"><strong>Para qué:</strong> Layouts de tarjetas, galerías, cosas en cuadrícula. Complementa a
+        Flexbox.</div>
+      <div class="t-key"><strong>Lo mínimo:</strong> grid-template-columns y gap. Con eso basta.</div>
+      <div class="t-example">.grid-servicios {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        }
+        /* Esto crea columnas que se adaptan solas:
+        3 en desktop, 2 en tablet, 1 en celular. Automágico. */</div>
+      <div class="t-say">"Flexbox es para acomodar cosas en una línea. Grid es para acomodar cosas en una cuadrícula.
+        Para sus tarjetas de servicios, Grid es perfecto."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Responsive Design (Media Queries)</div>
+      <div class="t-key"><strong>Concepto:</strong> Media queries son reglas CSS que dicen "cuando la pantalla sea de
+        este tamaño, cambia esto". Mobile-first = diseñas primero para celular y luego agregas reglas para pantallas
+        grandes.</div>
+      <div class="t-key"><strong>Los 3 breakpoints que importan:</strong> Celular (default, sin media query), Tablet
+        (min-width: 768px), Desktop (min-width: 1024px).</div>
+      <div class="t-example">/* Celular primero (default) */
+        .servicios { flex-direction: column; }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+        .servicios { flex-direction: row; flex-wrap: wrap; }
+        .tarjeta { width: 48%; }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+        .tarjeta { width: 30%; }
+        }</div>
+      <div class="t-analogy">"Es como tener un clóset con 3 compartimentos: ropa de casa (celular), ropa casual
+        (tablet), ropa formal (desktop). Dependiendo de dónde estés, te pones la adecuada."</div>
+      <div class="t-do">Muestra en vivo: abre DevTools, activa el modo responsive, cambia entre tamaños de pantalla. Que
+        vean cómo las media queries activan/desactivan estilos.</div>
+      <div class="t-warn">Este tema es NUEVO (no está en ebooks). Tómate tu tiempo aquí. Es de los conceptos más
+        importantes del bootcamp.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Estilizar con IA</div>
+      <div class="t-key"><strong>El ejercicio central del Día 2:</strong> Toman su HTML del Día 1 y le piden a la IA que
+        lo estilice completo.</div>
+      <div class="t-key"><strong>Flujo:</strong> 1) Pegan su HTML en la IA. 2) Usan el prompt de "Estilizar página
+        completa". 3) Copian el CSS generado a styles.css. 4) Ven el resultado. 5) Iteran: "hazlo más limpio", "cambia
+        los colores", "que el hero ocupe toda la pantalla".</div>
+      <div class="t-say">"Aquí es donde la IA brilla. Ustedes ya entienden qué es CSS, qué son selectores, qué son
+        propiedades. No necesitan memorizar 200 propiedades. Solo necesitan saber describir lo que quieren y entender lo
+        que la IA genera para poder ajustarlo."</div>
+      <div class="t-do">Hazlo en vivo con un ejemplo. Pega HTML → pide CSS → muestra resultado → itera 2-3 veces hasta
+        que se vea bien. Que vean el proceso de iteración, no solo el resultado final.</div>
+      <div class="t-warn">Van a querer perfeccionar todo. Recuérdales: "Primero que funcione, después que se vea
+        perfecto. Mañana agregamos interactividad y el Día 4 publicamos. Si te quedas horas en los colores, no llegas."
+      </div>
+    </div>
+
+    <div class="entregable">
+      <strong>Entregable del Día 2: </strong><span>Página con diseño profesional, responsive, con sus colores y
+        tipografía. Se ve bien en celular y computadora.</span>
+    </div>
+
+    <!-- ==================== DIA 3 ==================== -->
+    <div class="day-header">
+      <div class="day-label">Sesión en vivo</div>
+      <h2>Día 3 · JavaScript + Interactividad</h2>
+      <div class="day-desc">Hoy la página cobra vida. Funcionalidades reales para negocios reales.</div>
+    </div>
+
+    <p class="block-title">Bloque A: JavaScript Lo Justo</p>
+
+    <div class="topic-card">
+      <div class="t-name">Qué es JavaScript y dónde se escribe</div>
+      <div class="t-key"><strong>Repaso:</strong> HTML = esqueleto, CSS = ropa, JS = cerebro. JS es lo que hace que las
+        cosas PASEN: botones que funcionan, menús que se abren, formularios que envían datos.</div>
+      <div class="t-key"><strong>Dónde se escribe:</strong> En un archivo separado (script.js) conectado al final del
+        body.</div>
+      <div class="t-example">&lt;!-- Al final del body, antes de &lt;/body&gt; --&gt;
+        &lt;script src="script.js"&gt;&lt;/script&gt;</div>
+      <div class="t-say">"No van a ser programadores después de hoy. No es el objetivo. El objetivo es que entiendan lo
+        suficiente para saber qué le están pidiendo a la IA y dónde pegar lo que genera."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Variables y tipos básicos</div>
+      <div class="t-key"><strong>Solo lo necesario:</strong> let (puede cambiar), const (no cambia). Strings (texto
+        entre comillas), números, booleanos (true/false).</div>
+      <div class="t-example">const miNombre = "Javi"; // Texto, no cambia
+        let contador = 0; // Número, puede cambiar
+        const estaActivo = true; // Verdadero o falso</div>
+      <div class="t-analogy">"const es como un tatuaje: una vez que lo pones, no cambia. let es como escribir con lápiz:
+        puedes borrar y reescribir."</div>
+      <div class="t-say">"Cuando vean código de la IA con const o let, ya saben qué es. No necesitan más que eso por
+        ahora."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Funciones</div>
+      <div class="t-key"><strong>Concepto:</strong> Una función es una receta guardada. La escribes una vez y la puedes
+        usar cuando quieras. Se "llama" para que se ejecute.</div>
+      <div class="t-example">// Crear la receta
+        function saludar() {
+        alert("¡Hola! Bienvenido a mi página");
+        }
+
+        // Usar la receta (llamarla)
+        saludar();</div>
+      <div class="t-analogy">"Una función es como una receta de cocina. La escribes una vez en tu cuaderno. Cada vez que
+        quieres hacer ese platillo, abres el cuaderno y la sigues. No la vuelves a inventar cada vez."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">DOM (Document Object Model)</div>
+      <div class="t-key"><strong>Concepto:</strong> El DOM es el mapa de tu página que JavaScript puede leer y
+        modificar. Con JS puedes seleccionar cualquier elemento y hacerle algo: cambiar texto, color, mostrarlo,
+        ocultarlo.</div>
+      <div class="t-key"><strong>Los 3 métodos esenciales:</strong></div>
+      <div class="t-do">document.querySelector(".clase") — selecciona el primer elemento con esa clase</div>
+      <div class="t-do">document.getElementById("id") — selecciona el elemento con ese ID</div>
+      <div class="t-do">elemento.addEventListener("click", función) — ejecuta algo cuando hacen clic</div>
+      <div class="t-example">// Seleccionar el botón
+        const boton = document.querySelector(".mi-boton");
+
+        // Cuando hagan clic, hacer algo
+        boton.addEventListener("click", function() {
+        alert("¡Hiciste clic!");
+        });</div>
+      <div class="t-analogy">"querySelector es como señalar con el dedo: 'tú, el botón verde'. addEventListener es como
+        decirle: 'cuando te toquen, haz esto'. Es así de simple."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Eventos</div>
+      <div class="t-key"><strong>Los 3 que importan:</strong> "click" (cuando hacen clic), "submit" (cuando envían un
+        formulario), "scroll" (cuando se desplazan por la página).</div>
+      <div class="t-say">"Un evento es 'algo que pasa'. El usuario hace clic = evento. El usuario envía formulario =
+        evento. El usuario se desplaza = evento. Nosotros le decimos a JS: 'cuando pase esto, haz aquello'."</div>
+    </div>
+
+    <p class="block-title">Bloque B: Funcionalidades Reales para Negocios</p>
+    <p class="note">Todo este bloque es contenido 100% nuevo. Nada está en los ebooks. Aquí es donde la página se
+      convierte en herramienta de ventas.</p>
+
+    <div class="topic-card">
+      <div class="t-name">Botón de WhatsApp con mensaje pre-armado</div>
+      <div class="t-key"><strong>El CTA más importante para esta audiencia.</strong> Un botón fijo en la esquina
+        inferior derecha que abre WhatsApp con un mensaje ya escrito.</div>
+      <div class="t-key"><strong>Cómo funciona:</strong> Se construye una URL tipo https://wa.me/NUMERO?text=MENSAJE y
+        se abre al hacer clic.</div>
+      <div class="t-example">// El botón en HTML
+        // &lt;a href="#" class="boton-whatsapp" id="btn-wa"&gt;💬&lt;/a&gt;
+
+        const btnWA = document.getElementById("btn-wa");
+        const numero = "5213312345678"; // Sin +, sin espacios
+        const mensaje = encodeURIComponent("Hola, vi tu página y me interesa tu servicio");
+
+        btnWA.href = `https://wa.me/${numero}?text=${mensaje}`;</div>
+      <div class="t-say">"Este botoncito es el que les va a traer clientes. La persona llega a su página, le gusta lo
+        que ve, hace clic, y ya está hablando con ustedes por WhatsApp con un mensaje que ustedes escribieron. No tiene
+        que pensar qué decir."</div>
+      <div class="t-do">Que cada alumno lo implemente con SU número y SU mensaje. Que lo prueben desde su celular real,
+        no solo desde la computadora.</div>
+      <div class="t-warn">Error común: poner el número con + o con guiones. Debe ser solo números, con código de país
+        (52 para México + código de ciudad + número).</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Menú hamburguesa responsive</div>
+      <div class="t-key"><strong>Qué es:</strong> En computadora el menú se ve normal horizontal. En celular se oculta y
+        aparece un ícono (☰) que al hacer clic despliega el menú verticalmente.</div>
+      <div class="t-key"><strong>Cómo funciona:</strong> CSS oculta el menú en pantallas chicas. JS agrega/quita una
+        clase "activo" que lo muestra.</div>
+      <div class="t-example">// HTML: &lt;button class="hamburguesa"&gt;☰&lt;/button&gt;
+        // HTML: &lt;nav class="menu"&gt;...&lt;/nav&gt;
+
+        const hamburguesa = document.querySelector(".hamburguesa");
+        const menu = document.querySelector(".menu");
+
+        hamburguesa.addEventListener("click", function() {
+        menu.classList.toggle("activo");
+        });
+
+        // CSS: .menu { display: none; }
+        // CSS: .menu.activo { display: flex; flex-direction: column; }</div>
+      <div class="t-say">"classList.toggle es como un switch de luz. Si está apagado, lo prende. Si está prendido, lo
+        apaga. Cada clic alterna entre mostrar y ocultar el menú."</div>
+      <div class="t-do">Muestra en pantalla compartida: abre la página, reduce el tamaño del navegador, muestra cómo
+        aparece la hamburguesa y cómo funciona el toggle.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Scroll suave entre secciones</div>
+      <div class="t-key"><strong>Qué es:</strong> En vez de que la página "salte" a una sección, se desplaza suavemente.
+        Mejora mucho la experiencia.</div>
+      <div class="t-key"><strong>La forma más fácil:</strong> Una línea de CSS.</div>
+      <div class="t-example">/* En tu CSS, eso es todo */
+        html {
+        scroll-behavior: smooth;
+        }</div>
+      <div class="t-say">"Sí, una línea. A veces las cosas más chidas son las más simples."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Formulario que envía datos a WhatsApp</div>
+      <div class="t-key"><strong>Concepto:</strong> El formulario toma los datos que el usuario escribió y los manda
+        formateados a WhatsApp. Sin backend, sin base de datos, sin servidor.</div>
+      <div class="t-example">const form = document.querySelector("#mi-formulario");
+
+        form.addEventListener("submit", function(e) {
+        e.preventDefault(); // Evita que la página se recargue
+
+        const nombre = document.querySelector("#nombre").value;
+        const telefono = document.querySelector("#telefono").value;
+        const servicio = document.querySelector("#servicio").value;
+
+        const mensaje = `Hola, soy ${nombre}. Me interesa el servicio de ${servicio}. Mi teléfono es ${telefono}.`;
+
+        const url = `https://wa.me/5213312345678?text=${encodeURIComponent(mensaje)}`;
+        window.open(url, "_blank");
+        });</div>
+      <div class="t-say">"Fíjense lo que pasa: el usuario llena el formulario, hace clic en enviar, y se abre WhatsApp
+        con un mensaje que ya tiene su nombre, el servicio que le interesa y su teléfono. Ustedes no tienen que
+        preguntar nada. Ya tienen toda la información."</div>
+      <div class="t-do">Que cada alumno adapte esto con SU número, SUS servicios y SU mensaje. Prueba en celular real.
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">JavaScript con IA</div>
+      <div class="t-key"><strong>El cierre del Día 3:</strong> Ahora que entienden qué hace JS, practican pedirle
+        funcionalidades a la IA y entender lo que genera.</div>
+      <div class="t-key"><strong>Flujo:</strong> 1) "Quiero que pase X" 2) Usan el prompt correspondiente 3) La IA
+        genera código 4) Lo pegan en script.js 5) Si no funciona, copian el error y se lo dan a la IA 6) Iteran hasta
+        que funcione.</div>
+      <div class="t-say">"A partir de ahora, cuando quieran agregar algo a su página — una animación, un contador, un
+        slider — no necesitan saber cómo hacerlo. Necesitan saber cómo PEDIRLO y dónde PEGARLO. Eso es lo que acaban de
+        aprender."</div>
+      <div class="t-do">Deja 15-20 min para que experimenten libremente. Que pidan funcionalidades locas a la IA y las
+        prueben. El que quiera animaciones, que pida animaciones. El que quiera un dark mode, que pida dark mode.
+        Aprendizaje por exploración.</div>
+    </div>
+
+    <div class="entregable">
+      <strong>Entregable del Día 3: </strong><span>Página con botón de WhatsApp funcionando, menú responsive, formulario
+        conectado a WhatsApp. Lista para recibir clientes.</span>
+    </div>
+
+    <!-- ==================== DIA 4 ==================== -->
+    <div class="day-header">
+      <div class="day-label">Sesión en vivo</div>
+      <h2>Día 4 · Publicación + Tu Mensaje Profundo</h2>
+      <div class="day-desc">Del localhost al mundo. Y el cierre que conecta con DESPEGA.</div>
+    </div>
+
+    <p class="block-title">Bloque A: Git y GitHub Pages</p>
+    <p class="note">Todo este bloque es nuevo. Tómate tu tiempo. Para muchos será la primera vez que usen una terminal.
+    </p>
+
+    <div class="topic-card">
+      <div class="t-name">Qué es Git (sin complicarse)</div>
+      <div class="t-key"><strong>Concepto:</strong> Git es un sistema de control de versiones. En español: "guardar
+        partida". Cada vez que haces un commit, guardas una versión de tu proyecto. Si algo se rompe, puedes regresar.
+      </div>
+      <div class="t-key"><strong>Solo 3 comandos:</strong> git add . (preparar cambios), git commit -m "mensaje"
+        (guardar partida), git push (subir a internet).</div>
+      <div class="t-analogy">"¿Han jugado videojuegos? Cuando llegas a un punto importante, guardas la partida. Si
+        después mueres, vuelves a ese punto. Git es exactamente eso pero para tu código. Cada commit es un save point."
+      </div>
+      <div class="t-say">"No necesitan entender git a profundidad. Solo necesitan estos 3 comandos. Los van a usar
+        siempre igual, en el mismo orden. Es como una receta que se repite."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">GitHub</div>
+      <div class="t-key"><strong>Concepto:</strong> GitHub es donde viven tus archivos en internet. Git es la
+        herramienta, GitHub es el lugar. Como la diferencia entre un email (herramienta) y Gmail (el lugar).</div>
+      <div class="t-key"><strong>Pasos:</strong> 1) Crear un repositorio nuevo en github.com 2) Nombrarlo igual que tu
+        proyecto 3) Seguir los comandos que GitHub te muestra para conectar tu proyecto local.</div>
+      <div class="t-do">Hazlo en pantalla compartida paso a paso. Crea un repo, muestra la interfaz, explica qué es cada
+        cosa sin entrar en detalle innecesario.</div>
+      <div class="t-warn">Siempre hay problemas de autenticación (tokens, SSH). Ten preparado un mini-tutorial de cómo
+        generar un Personal Access Token en GitHub. O usa GitHub Desktop si alguien se atora con la terminal.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">GitHub Pages</div>
+      <div class="t-key"><strong>El momento mágico.</strong> GitHub Pages convierte tu repositorio en una página web
+        pública. Gratis. Para siempre.</div>
+      <div class="t-key"><strong>Pasos:</strong> 1) Settings del repositorio 2) Pages (en el menú lateral) 3) Source:
+        Deploy from a branch 4) Branch: main, carpeta: / (root) 5) Save. En 1-2 minutos tu página está en
+        usuario.github.io/nombre-repo.</div>
+      <div class="t-say">"Esto es lo que hace que DTMM sea diferente de Wix o cualquier constructor. Ustedes no están
+        pagando hosting. No están pagando dominio. Su página vive gratis en los servidores de GitHub. Para siempre. Y
+        ustedes controlan cada pixel."</div>
+      <div class="t-do">TODOS lo hacen al mismo tiempo. Guíalos paso a paso. Cuando la primera persona vea su página en
+        vivo, celebra. Ese momento es el pico emocional del bootcamp.</div>
+      <div class="t-warn">A veces GitHub Pages tarda 2-5 min en activarse. Avisa que tengan paciencia. Si después de 5
+        min no funciona, revisa que el archivo se llame index.html (no Index.html ni INDEX.html).</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Dominio personalizado (opcional)</div>
+      <div class="t-key"><strong>Concepto:</strong> usuario.github.io/repo funciona perfecto, pero si quieren
+        tunegocio.com, pueden conectar un dominio. Cuesta ~$300 MXN/año (Namecheap, GoDaddy, Google Domains).</div>
+      <div class="t-say">"Esto es opcional. Su página ya funciona con la URL de GitHub. El dominio .com es como ponerle
+        placas personalizadas a tu carro: se ve más pro, pero el carro anda igual sin ellas."</div>
+      <div class="t-do">Solo explica el concepto. Si alguien quiere hacerlo, muéstrales dónde comprar y dónde configurar
+        en GitHub Pages. No te metas en DNS a profundidad.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Cómo hacer cambios futuros</div>
+      <div class="t-key"><strong>El flujo que van a repetir de por vida:</strong> 1) Abrir VS Code 2) Editar archivos 3)
+        Guardar 4) Terminal: git add . → git commit -m "lo que cambié" → git push 5) GitHub Pages se actualiza solo en
+        1-2 min.</div>
+      <div class="t-say">"Esto es independencia total. Ya no dependen de nadie. Quieren cambiar un texto, lo cambian.
+        Quieren agregar un servicio, lo agregan. Quieren cambiar los colores, los cambian. Y en 2 minutos está en vivo."
+      </div>
+      <div class="t-do">Haz un cambio en vivo: modifica un texto → add → commit → push → recarga la página en vivo →
+        muestra el cambio. Que vean el ciclo completo en acción.</div>
+    </div>
+
+    <p class="block-title">Bloque B: El Ciclo Digital</p>
+
+    <div class="topic-card">
+      <div class="t-name">El ciclo completo: Contenido → Página → WhatsApp → Cliente</div>
+      <div class="t-key"><strong>El concepto más importante del Día 4.</strong> La página no vive sola. Es parte de un
+        ciclo: publicas contenido en redes → pones link a tu página → la persona llega, ve tu oferta → hace clic en
+        WhatsApp → te habla → tú cierras la venta.</div>
+      <div class="t-analogy">"Es como una carnita asada. El contenido en redes es la invitación. La página es la casa
+        donde llegas. El botón de WhatsApp es la puerta. Y la conversación es donde se cierra el trato — con un taco en
+        la mano."</div>
+      <div class="t-say">"La página sin tráfico es un espectacular en el desierto. Nadie lo ve. Redes sociales son las
+        que mandan gente a tu espectacular. Por eso los dos van juntos."</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Conectar redes con tu página</div>
+      <div class="t-key"><strong>Dónde poner tu link:</strong></div>
+      <div class="t-do">Bio de Instagram (el link principal)</div>
+      <div class="t-do">Info de perfil de WhatsApp Business</div>
+      <div class="t-do">Firma de email</div>
+      <div class="t-do">Perfil de Facebook</div>
+      <div class="t-do">Linktree o similar (si tienen múltiples links)</div>
+      <div class="t-say">"Ahora mismo, abran Instagram en su celular, vayan a editar perfil, y pongan su link. Eso es
+        todo. Ya cualquier persona que llegue a su perfil puede ver su página."</div>
+      <div class="t-do">Que lo hagan EN VIVO durante la sesión. No que "lo hagan después". Ahora. 2 minutos.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">SEO básico</div>
+      <div class="t-key"><strong>Lo mínimo para que Google te encuentre:</strong></div>
+      <div class="t-do">Title tag: Que diga qué haces y para quién, máximo 60 caracteres</div>
+      <div class="t-do">Meta description: Resumen en 155 caracteres de qué va tu página</div>
+      <div class="t-do">Un solo h1 por página con tu keyword principal</div>
+      <div class="t-do">Open Graph tags: para que tu link se vea bien cuando lo compartes en redes (og:title,
+        og:description, og:image)</div>
+      <div class="t-say">"SEO es un mundo enorme. Hoy solo vamos a poner lo básico para que cuando alguien busque lo que
+        ustedes hacen en Google, al menos tengan chance de aparecer. Y para que cuando compartan su link, se vea bonito
+        y no como un link roto."</div>
+      <div class="t-do">Usa el prompt de "SEO básico" del PDF de prompts. Que la IA genere las meta tags y ellos solo
+        las copien al head.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Publicación en vivo — El momento cumbre</div>
+      <div class="t-key"><strong>Dinámica:</strong> Todos comparten su link en el grupo. Visitan las páginas de los
+        demás. Dan feedback positivo. Celebran.</div>
+      <div class="t-say">"Antes de empezar este bootcamp, su oferta vivía en su mente. Ahora vive en internet. Cualquier
+        persona en el mundo puede verla. Eso que acaban de hacer, un freelancer cobra $3,000-8,000 por hacerlo. Ustedes
+        lo hicieron ustedes mismos en 4 días."</div>
+      <div class="t-do">Pide screenshots de cada página. Pide una frase de cómo se sienten. Esto es tu material de
+        testimonios para el siguiente bootcamp.</div>
+      <div class="t-do">Si tienes tiempo, haz un "tour" por las páginas de 3-4 personas, señalando lo que hicieron bien.
+      </div>
+    </div>
+
+    <p class="block-title">Bloque C: Tu Mensaje Profundo (Conexión con DESPEGA)</p>
+    <p class="note">El cierre que transforma DTMM de un curso técnico en una experiencia de crecimiento. Aquí plantas la
+      semilla de tu ecosistema.</p>
+
+    <div class="topic-card">
+      <div class="t-name">Revisión de mensaje</div>
+      <div class="t-key"><strong>Dinámica:</strong> Ahora que su página está publicada, vuelven a leer su contenido con
+        ojos nuevos. ¿Dice lo que realmente quieren comunicar? ¿Los representa? ¿Conecta con la persona que quieren
+        atraer?</div>
+      <div class="t-say">"El Día 1 les pedí que escribieran su mensaje rápido, con lo que tenían. Ahora que ya pasaron 4
+        días construyendo esto, les pregunto: ¿su página dice lo que realmente quieren decir? Probablemente no del todo.
+        Y eso está bien. El mensaje se refina con el tiempo. Lo importante es que ya tienen el medio para comunicarlo."
+      </div>
+      <div class="t-do">Que relean su página en voz alta. Es diferente leer en silencio que escuchar tu propio mensaje.
+        Pide que identifiquen una cosa que cambiarían.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">DESPEGA aplicado — La semilla</div>
+      <div class="t-key"><strong>Qué comunicar:</strong> DTMM les dio la herramienta (la página). Pero la herramienta
+        sin propósito es solo código bonito. DESPEGA es el proceso para descubrir el propósito detrás de la página.
+      </div>
+      <div class="t-say">"Les enseñé a construir una página. Pero la pregunta más importante no es cómo construirla — es
+        por qué construirla. ¿Qué es eso que quieren compartir con el mundo? ¿Por qué importa? Yo tardé años en
+        responder eso. Mi metodología DESPEGA existe para que ustedes no tarden tanto."</div>
+      <div class="t-key"><strong>No hagas un pitch de venta.</strong> Comparte tu historia personal brevemente. Cómo
+        encontraste tu propósito. Por qué creaste la Red de Luz. Que se sienta orgánico, no como infomercial.</div>
+      <div class="t-warn">Máximo 15 minutos en esta parte. Es una semilla, no un taller de DESPEGA. Si se extiende,
+        pierde fuerza.</div>
+    </div>
+
+    <div class="topic-card">
+      <div class="t-name">Próximos pasos y Red de Luz</div>
+      <div class="t-key"><strong>Lo que comunicas:</strong></div>
+      <div class="t-do">Su página es un ser vivo. Va a crecer y cambiar con ellos. Que la actualicen, que la mejoren,
+        que la usen.</div>
+      <div class="t-do">El Discord de la Red de Luz está ahí para dudas, para compartir avances, para apoyarse entre
+        ellos.</div>
+      <div class="t-do">Las grabaciones están disponibles por 90 días para repasar.</div>
+      <div class="t-do">Si quieren ir más profundo en el tema de propósito y marca personal, DESPEGA es el siguiente
+        paso.</div>
+      <div class="t-say">"No se acaba aquí. Esto es el inicio. Ya tienen la habilidad, ya tienen la página, ya tienen la
+        comunidad. Lo que hagan con eso depende de ustedes. Yo estaré en el Discord si me necesitan."</div>
+      <div class="t-do">Cierra con networking informal: 10-15 min donde hablan entre ellos, comparten redes, se siguen
+        en Instagram. Que se cree la conexión humana.</div>
+    </div>
+
+    <div class="entregable">
+      <strong>Entregable del Día 4: </strong><span>Página PUBLICADA en internet, conectada a redes, con reflexión
+        profunda sobre su mensaje. Conexión con la Red de Luz establecida.</span>
+    </div>
+
+    <div class="divider">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+    <div class="closing">
+      <p style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;">La Red de Luz</p>
+      <p style="color:var(--soft-gold);font-style:italic;margin:8px 0 20px;font-size:.92rem;">Un nodo solo puede
+        brillar, pero cuando se conecta con otros, ilumina todo a su alrededor.</p>
+      <p>detumentealmundo.lareddeluz.com · Javier Millán V. · 2026</p>
+    </div>
+
+  </div>
+</body>
+
+</html>
